@@ -28,14 +28,14 @@
 	
 	local_max_rgo_size = 0		#Set to zero as a base
 
-	# RGO base size for each goods method; the development modifier also adds per-point growth.
-	# Each good also has its own mnt_rgo_<good>_size that adds on top of its method's size.
-	mnt_rgo_farming_size = 0.5
-	mnt_rgo_mining_size = 0.6
-	mnt_rgo_copper_size = 0.20 #M&T: extra cap so copper hubs can build export surplus for European construction
-	mnt_rgo_gathering_size = 0.5
-	mnt_rgo_hunting_size = 0.5
-	mnt_rgo_forestry_size = 0.5
+	# RGO base size for each goods method; pivoted higher at dev 0 with gentler per-dev slope
+	# so 1337 starting RGOs stay below max level while 1500-1750 cap expansion is curbed ~40%.
+	mnt_rgo_farming_size = 0.75 #M&T Option C from 0.5
+	mnt_rgo_mining_size = 0.85 #M&T Option C from 0.6
+	mnt_rgo_copper_size = 0.25 #M&T: extra cap so copper hubs can build export surplus for European construction
+	mnt_rgo_gathering_size = 0.75 #M&T Option C from 0.5
+	mnt_rgo_hunting_size = 0.75 #M&T Option C from 0.5
+	mnt_rgo_forestry_size = 0.75 #M&T Option C from 0.5
 	# Repurposed local_raw_material_output as ideal area bonus, kept at x3(+2.0) to preserve prior balance
 	local_raw_material_output = 2.0
 
@@ -161,7 +161,7 @@ REPLACE:development = {
 	
 	#MnT removed: local_monthly_food_modifier = 0.01
 	
-	free_building_levels = 0.5 #M&T Option C from 1
+	free_building_levels = 0.75 #M&T Option C from 1
 	
 	#local_max_rgo_size = 0.1		#M&T Removed 
 	
@@ -178,13 +178,13 @@ REPLACE:development = {
 	# development pull on demand shows as a modifier
 	local_pop_demand = 0.02 #M&T Option C from 0.05 (prevents +250% demand inflation at high dev)
 
-	# RGO base size growth for each goods method
-	mnt_rgo_farming_size = 0.025 #M&T Option C from 0.05
-	mnt_rgo_mining_size = 0.04 #M&T Option C from 0.08
-	mnt_rgo_copper_size = 0.015 #M&T Option C from 0.02 (preserves +37.5% copper edge)
-	mnt_rgo_gathering_size = 0.025 #M&T Option C from 0.05
-	mnt_rgo_hunting_size = 0.025 #M&T Option C from 0.05
-	mnt_rgo_forestry_size = 0.025 #M&T Option C from 0.05
+	# RGO base size growth for each goods method (gentler dev slope paired with higher base)
+	mnt_rgo_farming_size = 0.032 #M&T Option C from 0.05
+	mnt_rgo_mining_size = 0.052 #M&T Option C from 0.08
+	mnt_rgo_copper_size = 0.015 #M&T Option C from 0.02 (preserves copper edge)
+	mnt_rgo_gathering_size = 0.032 #M&T Option C from 0.05
+	mnt_rgo_hunting_size = 0.032 #M&T Option C from 0.05
+	mnt_rgo_forestry_size = 0.032 #M&T Option C from 0.05
 }
 
 REPLACE:capital = {

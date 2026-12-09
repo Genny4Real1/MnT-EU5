@@ -372,11 +372,6 @@ INJECT:tools_workshop = {
 	custom_tags = { mnt_level_cost_production }
 }
 
-INJECT:victualling_house = {
-	increase_per_level_cost = mnt_production_increase_per_level_cost
-	custom_tags = { mnt_level_cost_production }
-}
-
 INJECT:weapon_factory = {
 	increase_per_level_cost = mnt_production_increase_per_level_cost
 	custom_tags = { mnt_level_cost_production }

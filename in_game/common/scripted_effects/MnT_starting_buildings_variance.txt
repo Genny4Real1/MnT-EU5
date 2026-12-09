@@ -22,17 +22,28 @@ mnt_apply_starting_buildings_variance = {
 						}
 					}
 					set_local_variable = { name = mnt_var_delta value = 0 }
-					random_list = {
-						50 = { }
-						25 = {
-							if = {
-								limit = { building_level < building_max_level }
-								set_local_variable = { name = mnt_var_delta value = 1 }
+					if = {
+						limit = { building_level = 1 }
+						random_list = {
+							90 = { }
+							10 = {
+								if = {
+									limit = { building_level < building_max_level }
+									set_local_variable = { name = mnt_var_delta value = 1 }
+								}
 							}
 						}
-						25 = {
-							if = {
-								limit = { building_level >= 2 }
+					}
+					else = {
+						random_list = {
+							50 = { }
+							25 = {
+								if = {
+									limit = { building_level < building_max_level }
+									set_local_variable = { name = mnt_var_delta value = 1 }
+								}
+							}
+							25 = {
 								set_local_variable = { name = mnt_var_delta value = -1 }
 							}
 						}
