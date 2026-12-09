@@ -829,8 +829,8 @@ INJECT:mnt_fprod_mnt_lead_works = {
 }
 
 INJECT:mnt_fprod_mnt_marble_quarry_works = {
-	increase_per_level_cost = mnt_mine_increase_per_level_cost
-	custom_tags = { mnt_level_cost_mine }
+	increase_per_level_cost = mnt_rgo_increase_per_level_cost
+	custom_tags = { mnt_level_cost_rgo }
 }
 
 INJECT:mnt_fprod_mnt_mercury_works = {
@@ -839,8 +839,8 @@ INJECT:mnt_fprod_mnt_mercury_works = {
 }
 
 INJECT:mnt_fprod_mnt_salt_works = {
-	increase_per_level_cost = mnt_mine_increase_per_level_cost
-	custom_tags = { mnt_level_cost_mine }
+	increase_per_level_cost = mnt_rgo_increase_per_level_cost
+	custom_tags = { mnt_level_cost_rgo }
 }
 
 INJECT:mnt_fprod_mnt_silver_works = {
@@ -849,8 +849,8 @@ INJECT:mnt_fprod_mnt_silver_works = {
 }
 
 INJECT:mnt_fprod_mnt_stone_quarry_works = {
-	increase_per_level_cost = mnt_mine_increase_per_level_cost
-	custom_tags = { mnt_level_cost_mine }
+	increase_per_level_cost = mnt_rgo_increase_per_level_cost
+	custom_tags = { mnt_level_cost_rgo }
 }
 
 INJECT:mnt_fprod_mnt_tin_works = {

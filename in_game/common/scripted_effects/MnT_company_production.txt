@@ -2127,17 +2127,44 @@ mnt_company_ai_manage_foreign_factories = {
 										local_var:mnt_co_fprod_budget > 0
 										scope:mnt_co_fprod_builder = { gold >= 250 }
 									}
-									construct_building = {
-										building_type = scope:mnt_co_fprod_btype
-										owner = scope:mnt_co_fprod_builder
-										payer = scope:mnt_co_fprod_builder
+									set_local_variable = { name = mnt_co_est_level_mult value = 1 }
+									every_foreign_buildings_in_location = {
+										limit = {
+											is_building_owned_by = scope:mnt_co_fprod_builder
+											building_type = scope:mnt_co_fprod_btype
+										}
+										change_local_variable = {
+											name = mnt_co_est_level_mult
+											add = {
+												value = building_level
+												add = building_levels_under_construction
+												scope:mnt_co_fprod_btype = { multiply = mnt_building_increase_per_level_cost }
+											}
+										}
 									}
-									change_local_variable = { name = mnt_co_fprod_budget subtract = 1 }
+									set_local_variable = {
+										name = mnt_co_est_cost
+										value = {
+											value = scope:mnt_co_fprod_btype.building_base_cost_in_gold
+											multiply = local_var:mnt_co_est_level_mult
+											multiply = 1.5
+											min = 250
+										}
+									}
 									if = {
-										limit = { mnt_stock_market_debug_logging = yes }
-										scope:mnt_co_fprod_builder = {
-											set_local_variable = { name = mnt_fprod_dbg_gold value = gold }
-											debug_log = "MNT-Company [GetCurrentYear] FPROD-BUILD company=[THIS.GetCountry.GetTag] host=[PREV.GetLocation.GetOwner.GetTag] loc=[PREV.GetLocation.GetNameWithNoTooltip] gold_after=[SCOPE.GetLocalVariable('mnt_fprod_dbg_gold').GetValue|0]"
+										limit = { scope:mnt_co_fprod_builder = { gold >= local_var:mnt_co_est_cost } }
+										construct_building = {
+											building_type = scope:mnt_co_fprod_btype
+											owner = scope:mnt_co_fprod_builder
+											payer = scope:mnt_co_fprod_builder
+										}
+										change_local_variable = { name = mnt_co_fprod_budget subtract = 1 }
+										if = {
+											limit = { mnt_stock_market_debug_logging = yes }
+											scope:mnt_co_fprod_builder = {
+												set_local_variable = { name = mnt_fprod_dbg_gold value = gold }
+												debug_log = "MNT-Company [GetCurrentYear] FPROD-BUILD company=[THIS.GetCountry.GetTag] host=[PREV.GetLocation.GetOwner.GetTag] loc=[PREV.GetLocation.GetNameWithNoTooltip] gold_after=[SCOPE.GetLocalVariable('mnt_fprod_dbg_gold').GetValue|0]"
+											}
 										}
 									}
 								}
@@ -2177,17 +2204,44 @@ mnt_company_ai_manage_foreign_factories = {
 										local_var:mnt_co_fprod_budget > 0
 										scope:mnt_co_fprod_builder = { gold >= 250 }
 									}
-									construct_building = {
-										building_type = scope:mnt_co_fprod_btype
-										owner = scope:mnt_co_fprod_builder
-										payer = scope:mnt_co_fprod_builder
+									set_local_variable = { name = mnt_co_est_level_mult value = 1 }
+									every_foreign_buildings_in_location = {
+										limit = {
+											is_building_owned_by = scope:mnt_co_fprod_builder
+											building_type = scope:mnt_co_fprod_btype
+										}
+										change_local_variable = {
+											name = mnt_co_est_level_mult
+											add = {
+												value = building_level
+												add = building_levels_under_construction
+												scope:mnt_co_fprod_btype = { multiply = mnt_building_increase_per_level_cost }
+											}
+										}
 									}
-									change_local_variable = { name = mnt_co_fprod_budget subtract = 1 }
+									set_local_variable = {
+										name = mnt_co_est_cost
+										value = {
+											value = scope:mnt_co_fprod_btype.building_base_cost_in_gold
+											multiply = local_var:mnt_co_est_level_mult
+											multiply = 1.5
+											min = 250
+										}
+									}
 									if = {
-										limit = { mnt_stock_market_debug_logging = yes }
-										scope:mnt_co_fprod_builder = {
-											set_local_variable = { name = mnt_fprod_dbg_gold value = gold }
-											debug_log = "MNT-Company [GetCurrentYear] FPROD-BUILD company=[THIS.GetCountry.GetTag] host=[PREV.GetLocation.GetOwner.GetTag] loc=[PREV.GetLocation.GetNameWithNoTooltip] gold_after=[SCOPE.GetLocalVariable('mnt_fprod_dbg_gold').GetValue|0]"
+										limit = { scope:mnt_co_fprod_builder = { gold >= local_var:mnt_co_est_cost } }
+										construct_building = {
+											building_type = scope:mnt_co_fprod_btype
+											owner = scope:mnt_co_fprod_builder
+											payer = scope:mnt_co_fprod_builder
+										}
+										change_local_variable = { name = mnt_co_fprod_budget subtract = 1 }
+										if = {
+											limit = { mnt_stock_market_debug_logging = yes }
+											scope:mnt_co_fprod_builder = {
+												set_local_variable = { name = mnt_fprod_dbg_gold value = gold }
+												debug_log = "MNT-Company [GetCurrentYear] FPROD-BUILD company=[THIS.GetCountry.GetTag] host=[PREV.GetLocation.GetOwner.GetTag] loc=[PREV.GetLocation.GetNameWithNoTooltip] gold_after=[SCOPE.GetLocalVariable('mnt_fprod_dbg_gold').GetValue|0]"
+											}
 										}
 									}
 								}

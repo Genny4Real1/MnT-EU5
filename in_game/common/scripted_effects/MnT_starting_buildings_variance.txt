@@ -157,35 +157,34 @@ mnt_starting_buildings_variance_apply_location = {
 		}
 	}
 
-	# Apply exact promotions or demotions directly (peasant-backed) without stale same-tick cache reads.
+	# Apply demotions first so freed peasants are available for promotions across classes in peasant-scarce towns.
 	if = {
-		limit = { local_var:mnt_var_lab_delta > 0 }
-		mnt_promote_pops = { from = pop_type:peasants to = pop_type:laborers amount = local_var:mnt_var_lab_delta }
-	}
-	else_if = {
 		limit = { local_var:mnt_var_lab_delta < 0 }
 		set_local_variable = { name = mnt_var_demote value = { value = local_var:mnt_var_lab_delta multiply = -1 } }
 		mnt_promote_pops = { from = pop_type:laborers to = pop_type:peasants amount = local_var:mnt_var_demote }
 	}
-
 	if = {
-		limit = { local_var:mnt_var_burg_delta > 0 }
-		mnt_promote_pops = { from = pop_type:peasants to = pop_type:burghers amount = local_var:mnt_var_burg_delta }
-	}
-	else_if = {
 		limit = { local_var:mnt_var_burg_delta < 0 }
 		set_local_variable = { name = mnt_var_demote value = { value = local_var:mnt_var_burg_delta multiply = -1 } }
 		mnt_promote_pops = { from = pop_type:burghers to = pop_type:peasants amount = local_var:mnt_var_demote }
 	}
-
 	if = {
-		limit = { local_var:mnt_var_clergy_delta > 0 }
-		mnt_promote_pops = { from = pop_type:peasants to = pop_type:clergy amount = local_var:mnt_var_clergy_delta }
-	}
-	else_if = {
 		limit = { local_var:mnt_var_clergy_delta < 0 }
 		set_local_variable = { name = mnt_var_demote value = { value = local_var:mnt_var_clergy_delta multiply = -1 } }
 		mnt_promote_pops = { from = pop_type:clergy to = pop_type:peasants amount = local_var:mnt_var_demote }
+	}
+
+	if = {
+		limit = { local_var:mnt_var_lab_delta > 0 }
+		mnt_promote_pops = { from = pop_type:peasants to = pop_type:laborers amount = local_var:mnt_var_lab_delta }
+	}
+	if = {
+		limit = { local_var:mnt_var_burg_delta > 0 }
+		mnt_promote_pops = { from = pop_type:peasants to = pop_type:burghers amount = local_var:mnt_var_burg_delta }
+	}
+	if = {
+		limit = { local_var:mnt_var_clergy_delta > 0 }
+		mnt_promote_pops = { from = pop_type:peasants to = pop_type:clergy amount = local_var:mnt_var_clergy_delta }
 	}
 }
 

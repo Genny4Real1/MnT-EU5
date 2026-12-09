@@ -4,8 +4,15 @@
 	category = building_construction
 }
 
-# Keep the demand ID for existing Logging Camp construction; add light tools/iron upkeep to stabilize construction demand.
+# Keep basic Logging Camp construction iron-free so iron-poor / New World markets do not deadlock.
 rgo_constructions_tools = {
+	tools = 0.05
+
+	category = building_construction
+}
+
+# Renaissance+ Tier-2 extractive/timber works construction demand (tools + iron).
+rgo_constructions_tier2_works = {
 	tools = 0.05
 	iron = 0.05
 

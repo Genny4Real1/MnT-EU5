@@ -1,7 +1,9 @@
 ﻿# Each handler hands off to named effects in the relevant system file.
 
 mnt_on_game_start_after_lobby = {
+	trigger = { NOT = { has_global_variable = mnt_after_lobby_initialized } }
 	effect = {
+		set_global_variable = mnt_after_lobby_initialized
 		# First: the initializers below iterate mnt_start_countries, not every_country.
 		mnt_build_start_country_list = yes
 		mnt_apply_starting_buildings_variance = yes

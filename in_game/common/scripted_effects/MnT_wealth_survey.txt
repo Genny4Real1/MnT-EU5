@@ -476,14 +476,19 @@ mnt_wealth_survey_update_local_gross_output = {
 		}
 	}
 
-	set_variable = { name = mnt_wealth_local_raw_gross_output      value = local_var:mnt_wealth_local_raw_acc }
-	set_variable = { name = mnt_wealth_local_produced_gross_output value = local_var:mnt_wealth_local_produced_acc }
+	set_variable = {
+		name = mnt_wealth_local_raw_gross_output
+		value = { value = local_var:mnt_wealth_local_raw_acc multiply = mnt_wealth_raw_value_added_share }
+	}
+	set_variable = {
+		name = mnt_wealth_local_produced_gross_output
+		value = { value = local_var:mnt_wealth_local_produced_acc multiply = mnt_wealth_produced_value_added_share }
+	}
 	set_variable = {
 		name = mnt_wealth_local_gross_output
 		value = {
-			value = local_var:mnt_wealth_local_raw_acc
-			multiply = mnt_wealth_raw_value_added_share
-			add = { value = local_var:mnt_wealth_local_produced_acc multiply = mnt_wealth_produced_value_added_share }
+			value = var:mnt_wealth_local_raw_gross_output
+			add = var:mnt_wealth_local_produced_gross_output
 		}
 	}
 

@@ -112,7 +112,7 @@ mnt_center_trade_score = {
 	add = mnt_center_trade_score_maritime_presence
 }
 
-# Production score components and total
+# Production score components and total (convert VA-weighted produced output back to gross goods value so tier thresholds stay unchanged)
 mnt_center_production_score_goods_value = {
 	desc = mnt_center_production_score_goods_value_desc
 	value = 0
@@ -120,6 +120,7 @@ mnt_center_production_score_goods_value = {
 		limit = { has_variable = mnt_wealth_local_produced_gross_output }
 		add = var:mnt_wealth_local_produced_gross_output
 	}
+	divide = mnt_wealth_produced_value_added_share
 	multiply = 10
 }
 
@@ -131,6 +132,7 @@ mnt_center_production_score = {
 mnt_center_production_score_live = {
 	desc = mnt_center_production_score_desc
 	value = mnt_wealth_live_produced_gross_output
+	divide = mnt_wealth_produced_value_added_share
 	multiply = 10
 }
 

@@ -509,6 +509,7 @@ mnt_clay_works = {
 	audio_category = industry
 	is_foreign = no
 	pop_type = laborers
+	important_for_AI = yes
 	custom_tags = { RGO_tier_1 mnt_employs_laborers mnt_price_expand_rgo_gathering mnt_level_cost_rgo mnt_output_clay }
 	max_levels = rgo_clay_max_level
 	employment_size = employment_size_RGO_tier_2
@@ -588,7 +589,7 @@ mnt_clay_works = {
 	}
 
 	build_time = build_time_RGO
-	construction_demand = rgo_constructions_tools
+	construction_demand = rgo_constructions_tier2_works
 }
 
 RGO_building_cloves = {
@@ -2473,7 +2474,7 @@ mnt_timber_works = {
 	}
 
 	build_time = build_time_RGO
-	construction_demand = rgo_constructions_tools
+	construction_demand = rgo_constructions_tier2_works
 }
 
 #RGO_building_maize = {
@@ -4314,7 +4315,7 @@ mnt_copper_works = {
 	}
 
 	build_time = build_time_RGO
-	construction_demand = rgo_constructions_tools
+	construction_demand = rgo_constructions_tier2_works
 }
 
 mnt_tin_works = {
@@ -4409,7 +4410,7 @@ mnt_tin_works = {
 	}
 
 	build_time = build_time_RGO
-	construction_demand = rgo_constructions_tools
+	construction_demand = rgo_constructions_tier2_works
 }
 
 mnt_silver_works = {
@@ -4507,7 +4508,7 @@ mnt_silver_works = {
 	}
 
 	build_time = build_time_RGO
-	construction_demand = rgo_constructions_tools
+	construction_demand = rgo_constructions_tier2_works
 }
 
 mnt_lead_works = {
@@ -4601,7 +4602,7 @@ mnt_lead_works = {
 	}
 
 	build_time = build_time_RGO
-	construction_demand = rgo_constructions_tools
+	construction_demand = rgo_constructions_tier2_works
 }
 
 mnt_gold_works = {
@@ -4687,7 +4688,7 @@ mnt_gold_works = {
 	}
 
 	build_time = build_time_RGO
-	construction_demand = rgo_constructions_tools
+	construction_demand = rgo_constructions_tier2_works
 }
 
 mnt_mercury_works = {
@@ -4762,7 +4763,7 @@ mnt_mercury_works = {
 	}
 
 	build_time = build_time_RGO
-	construction_demand = rgo_constructions_tools
+	construction_demand = rgo_constructions_tier2_works
 }
 
 mnt_coal_works = {
@@ -4849,7 +4850,7 @@ mnt_coal_works = {
 	}
 
 	build_time = build_time_RGO
-	construction_demand = rgo_constructions_tools
+	construction_demand = rgo_constructions_tier2_works
 }
 
 mnt_salt_works = {
@@ -4943,7 +4944,7 @@ mnt_salt_works = {
 	}
 
 	build_time = build_time_RGO
-	construction_demand = rgo_constructions_tools
+	construction_demand = rgo_constructions_tier2_works
 }
 
 mnt_stone_quarry_works = {
@@ -5053,7 +5054,7 @@ mnt_stone_quarry_works = {
 	}
 
 	build_time = build_time_RGO
-	construction_demand = rgo_constructions_tools
+	construction_demand = rgo_constructions_tier2_works
 }
 
 mnt_marble_quarry_works = {
@@ -5149,7 +5150,7 @@ mnt_marble_quarry_works = {
 	}
 
 	build_time = build_time_RGO
-	construction_demand = rgo_constructions_tools
+	construction_demand = rgo_constructions_tier2_works
 }
 
 mnt_gem_works = {
@@ -5224,5 +5225,5 @@ mnt_gem_works = {
 	}
 
 	build_time = build_time_RGO
-	construction_demand = rgo_constructions_tools
+	construction_demand = rgo_constructions_tier2_works
 }
