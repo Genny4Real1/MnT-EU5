@@ -1,0 +1,408 @@
+﻿# Option C macro-economy calibration: apply uniform marginal level-cost scaling
+# (increase_per_level_cost = 0.25) and matching mnt_level_cost_production tag
+# to all urban guild, workshop, manufactory, and mill production buildings.
+
+INJECT:apothecary = {
+	increase_per_level_cost = mnt_production_increase_per_level_cost
+	custom_tags = { mnt_level_cost_production }
+}
+
+INJECT:beer_workshop = {
+	increase_per_level_cost = mnt_production_increase_per_level_cost
+	custom_tags = { mnt_level_cost_production }
+}
+
+INJECT:brewery = {
+	increase_per_level_cost = mnt_production_increase_per_level_cost
+	custom_tags = { mnt_level_cost_production }
+}
+
+INJECT:brewery_manufactory = {
+	increase_per_level_cost = mnt_production_increase_per_level_cost
+	custom_tags = { mnt_level_cost_production }
+}
+
+INJECT:brewery_mill = {
+	increase_per_level_cost = mnt_production_increase_per_level_cost
+	custom_tags = { mnt_level_cost_production }
+}
+
+INJECT:cannon_foundry = {
+	increase_per_level_cost = mnt_production_increase_per_level_cost
+	custom_tags = { mnt_level_cost_production }
+}
+
+INJECT:cannon_maker = {
+	increase_per_level_cost = mnt_production_increase_per_level_cost
+	custom_tags = { mnt_level_cost_production }
+}
+
+INJECT:cannon_workshop = {
+	increase_per_level_cost = mnt_production_increase_per_level_cost
+	custom_tags = { mnt_level_cost_production }
+}
+
+INJECT:cannons_factory = {
+	increase_per_level_cost = mnt_production_increase_per_level_cost
+	custom_tags = { mnt_level_cost_production }
+}
+
+INJECT:cloth_guild = {
+	increase_per_level_cost = mnt_production_increase_per_level_cost
+	custom_tags = { mnt_level_cost_production }
+}
+
+INJECT:cloth_manufactory = {
+	increase_per_level_cost = mnt_production_increase_per_level_cost
+	custom_tags = { mnt_level_cost_production }
+}
+
+INJECT:cloth_workshop = {
+	increase_per_level_cost = mnt_production_increase_per_level_cost
+	custom_tags = { mnt_level_cost_production }
+}
+
+INJECT:distiller_manufactory = {
+	increase_per_level_cost = mnt_production_increase_per_level_cost
+	custom_tags = { mnt_level_cost_production }
+}
+
+INJECT:distiller_mill = {
+	increase_per_level_cost = mnt_production_increase_per_level_cost
+	custom_tags = { mnt_level_cost_production }
+}
+
+INJECT:distillers_guild = {
+	increase_per_level_cost = mnt_production_increase_per_level_cost
+	custom_tags = { mnt_level_cost_production }
+}
+
+INJECT:distillers_workshop = {
+	increase_per_level_cost = mnt_production_increase_per_level_cost
+	custom_tags = { mnt_level_cost_production }
+}
+
+INJECT:dyes_guild = {
+	increase_per_level_cost = mnt_production_increase_per_level_cost
+	custom_tags = { mnt_level_cost_production }
+}
+
+INJECT:dyes_mill = {
+	increase_per_level_cost = mnt_production_increase_per_level_cost
+	custom_tags = { mnt_level_cost_production }
+}
+
+INJECT:dyes_workshop = {
+	increase_per_level_cost = mnt_production_increase_per_level_cost
+	custom_tags = { mnt_level_cost_production }
+}
+
+INJECT:dyesworks = {
+	increase_per_level_cost = mnt_production_increase_per_level_cost
+	custom_tags = { mnt_level_cost_production }
+}
+
+INJECT:fine_cloth_guild = {
+	increase_per_level_cost = mnt_production_increase_per_level_cost
+	custom_tags = { mnt_level_cost_production }
+}
+
+INJECT:fine_cloth_manufactory = {
+	increase_per_level_cost = mnt_production_increase_per_level_cost
+	custom_tags = { mnt_level_cost_production }
+}
+
+INJECT:fine_cloth_mill = {
+	increase_per_level_cost = mnt_production_increase_per_level_cost
+	custom_tags = { mnt_level_cost_production }
+}
+
+INJECT:fine_cloth_workshop = {
+	increase_per_level_cost = mnt_production_increase_per_level_cost
+	custom_tags = { mnt_level_cost_production }
+}
+
+INJECT:firearms_factory = {
+	increase_per_level_cost = mnt_production_increase_per_level_cost
+	custom_tags = { mnt_level_cost_production }
+}
+
+INJECT:firearms_manufactory = {
+	increase_per_level_cost = mnt_production_increase_per_level_cost
+	custom_tags = { mnt_level_cost_production }
+}
+
+INJECT:furniture_guild = {
+	increase_per_level_cost = mnt_production_increase_per_level_cost
+	custom_tags = { mnt_level_cost_production }
+}
+
+INJECT:furniture_manufactory = {
+	increase_per_level_cost = mnt_production_increase_per_level_cost
+	custom_tags = { mnt_level_cost_production }
+}
+
+INJECT:furniture_mill = {
+	increase_per_level_cost = mnt_production_increase_per_level_cost
+	custom_tags = { mnt_level_cost_production }
+}
+
+INJECT:furniture_workshop = {
+	increase_per_level_cost = mnt_production_increase_per_level_cost
+	custom_tags = { mnt_level_cost_production }
+}
+
+INJECT:glass_guild = {
+	increase_per_level_cost = mnt_production_increase_per_level_cost
+	custom_tags = { mnt_level_cost_production }
+}
+
+INJECT:glass_mill = {
+	increase_per_level_cost = mnt_production_increase_per_level_cost
+	custom_tags = { mnt_level_cost_production }
+}
+
+INJECT:glass_workshop = {
+	increase_per_level_cost = mnt_production_increase_per_level_cost
+	custom_tags = { mnt_level_cost_production }
+}
+
+INJECT:glassworks = {
+	increase_per_level_cost = mnt_production_increase_per_level_cost
+	custom_tags = { mnt_level_cost_production }
+}
+
+INJECT:gun_smith = {
+	increase_per_level_cost = mnt_production_increase_per_level_cost
+	custom_tags = { mnt_level_cost_production }
+}
+
+INJECT:guns_workshop = {
+	increase_per_level_cost = mnt_production_increase_per_level_cost
+	custom_tags = { mnt_level_cost_production }
+}
+
+INJECT:hand_cannon_guild = {
+	increase_per_level_cost = mnt_production_increase_per_level_cost
+	custom_tags = { mnt_level_cost_production }
+}
+
+INJECT:iron_foundry = {
+	increase_per_level_cost = mnt_production_increase_per_level_cost
+	custom_tags = { mnt_level_cost_production }
+}
+
+INJECT:iron_mill = {
+	increase_per_level_cost = mnt_production_increase_per_level_cost
+	custom_tags = { mnt_level_cost_production }
+}
+
+INJECT:jewelry_guild = {
+	increase_per_level_cost = mnt_production_increase_per_level_cost
+	custom_tags = { mnt_level_cost_production }
+}
+
+INJECT:lacquerware_guild = {
+	increase_per_level_cost = mnt_production_increase_per_level_cost
+	custom_tags = { mnt_level_cost_production }
+}
+
+INJECT:lacquerware_manufactory = {
+	increase_per_level_cost = mnt_production_increase_per_level_cost
+	custom_tags = { mnt_level_cost_production }
+}
+
+INJECT:naval_supplies_guild = {
+	increase_per_level_cost = mnt_production_increase_per_level_cost
+	custom_tags = { mnt_level_cost_production }
+}
+
+INJECT:naval_supplies_manufactory = {
+	increase_per_level_cost = mnt_production_increase_per_level_cost
+	custom_tags = { mnt_level_cost_production }
+}
+
+INJECT:naval_supplies_mill = {
+	increase_per_level_cost = mnt_production_increase_per_level_cost
+	custom_tags = { mnt_level_cost_production }
+}
+
+INJECT:naval_supplies_workshop = {
+	increase_per_level_cost = mnt_production_increase_per_level_cost
+	custom_tags = { mnt_level_cost_production }
+}
+
+INJECT:paper_guild = {
+	increase_per_level_cost = mnt_production_increase_per_level_cost
+	custom_tags = { mnt_level_cost_production }
+}
+
+INJECT:paper_manufactory = {
+	increase_per_level_cost = mnt_production_increase_per_level_cost
+	custom_tags = { mnt_level_cost_production }
+}
+
+INJECT:paper_mill = {
+	increase_per_level_cost = mnt_production_increase_per_level_cost
+	custom_tags = { mnt_level_cost_production }
+}
+
+INJECT:paper_workshop = {
+	increase_per_level_cost = mnt_production_increase_per_level_cost
+	custom_tags = { mnt_level_cost_production }
+}
+
+INJECT:perfumery = {
+	increase_per_level_cost = mnt_production_increase_per_level_cost
+	custom_tags = { mnt_level_cost_production }
+}
+
+INJECT:porcelain_guild = {
+	increase_per_level_cost = mnt_production_increase_per_level_cost
+	custom_tags = { mnt_level_cost_production }
+}
+
+INJECT:porcelain_manufactory = {
+	increase_per_level_cost = mnt_production_increase_per_level_cost
+	custom_tags = { mnt_level_cost_production }
+}
+
+INJECT:pottery_guild = {
+	increase_per_level_cost = mnt_production_increase_per_level_cost
+	custom_tags = { mnt_level_cost_production }
+}
+
+INJECT:pottery_manufactory = {
+	increase_per_level_cost = mnt_production_increase_per_level_cost
+	custom_tags = { mnt_level_cost_production }
+}
+
+INJECT:pottery_mill = {
+	increase_per_level_cost = mnt_production_increase_per_level_cost
+	custom_tags = { mnt_level_cost_production }
+}
+
+INJECT:pottery_workshop = {
+	increase_per_level_cost = mnt_production_increase_per_level_cost
+	custom_tags = { mnt_level_cost_production }
+}
+
+INJECT:pounamou_carver = {
+	increase_per_level_cost = mnt_production_increase_per_level_cost
+	custom_tags = { mnt_level_cost_production }
+}
+
+INJECT:printing_manufactory = {
+	increase_per_level_cost = mnt_production_increase_per_level_cost
+	custom_tags = { mnt_level_cost_production }
+}
+
+INJECT:printing_mill = {
+	increase_per_level_cost = mnt_production_increase_per_level_cost
+	custom_tags = { mnt_level_cost_production }
+}
+
+INJECT:printing_press_shop = {
+	increase_per_level_cost = mnt_production_increase_per_level_cost
+	custom_tags = { mnt_level_cost_production }
+}
+
+INJECT:putrefaction_mill = {
+	increase_per_level_cost = mnt_production_increase_per_level_cost
+	custom_tags = { mnt_level_cost_production }
+}
+
+INJECT:putrefaction_works = {
+	increase_per_level_cost = mnt_production_increase_per_level_cost
+	custom_tags = { mnt_level_cost_production }
+}
+
+INJECT:saltpeter_guild = {
+	increase_per_level_cost = mnt_production_increase_per_level_cost
+	custom_tags = { mnt_level_cost_production }
+}
+
+INJECT:saltpeter_workshop = {
+	increase_per_level_cost = mnt_production_increase_per_level_cost
+	custom_tags = { mnt_level_cost_production }
+}
+
+INJECT:silk_production_guild = {
+	increase_per_level_cost = mnt_production_increase_per_level_cost
+	custom_tags = { mnt_level_cost_production }
+}
+
+INJECT:steel_mill = {
+	increase_per_level_cost = mnt_production_increase_per_level_cost
+	custom_tags = { mnt_level_cost_production }
+}
+
+INJECT:tannery = {
+	increase_per_level_cost = mnt_production_increase_per_level_cost
+	custom_tags = { mnt_level_cost_production }
+}
+
+INJECT:tannery_manufactory = {
+	increase_per_level_cost = mnt_production_increase_per_level_cost
+	custom_tags = { mnt_level_cost_production }
+}
+
+INJECT:tannery_mill = {
+	increase_per_level_cost = mnt_production_increase_per_level_cost
+	custom_tags = { mnt_level_cost_production }
+}
+
+INJECT:tanning_workshop = {
+	increase_per_level_cost = mnt_production_increase_per_level_cost
+	custom_tags = { mnt_level_cost_production }
+}
+
+INJECT:textile_mill = {
+	increase_per_level_cost = mnt_production_increase_per_level_cost
+	custom_tags = { mnt_level_cost_production }
+}
+
+INJECT:tools_guild = {
+	increase_per_level_cost = mnt_production_increase_per_level_cost
+	custom_tags = { mnt_level_cost_production }
+}
+
+INJECT:tools_workshop = {
+	increase_per_level_cost = mnt_production_increase_per_level_cost
+	custom_tags = { mnt_level_cost_production }
+}
+
+INJECT:victualling_house = {
+	increase_per_level_cost = mnt_production_increase_per_level_cost
+	custom_tags = { mnt_level_cost_production }
+}
+
+INJECT:weapon_factory = {
+	increase_per_level_cost = mnt_production_increase_per_level_cost
+	custom_tags = { mnt_level_cost_production }
+}
+
+INJECT:weapon_guild = {
+	increase_per_level_cost = mnt_production_increase_per_level_cost
+	custom_tags = { mnt_level_cost_production }
+}
+
+INJECT:weapon_manufactory = {
+	increase_per_level_cost = mnt_production_increase_per_level_cost
+	custom_tags = { mnt_level_cost_production }
+}
+
+INJECT:weapon_workshop = {
+	increase_per_level_cost = mnt_production_increase_per_level_cost
+	custom_tags = { mnt_level_cost_production }
+}
+
+INJECT:winery = {
+	increase_per_level_cost = mnt_production_increase_per_level_cost
+	custom_tags = { mnt_level_cost_production }
+}
+
+INJECT:winery_manufactory = {
+	increase_per_level_cost = mnt_production_increase_per_level_cost
+	custom_tags = { mnt_level_cost_production }
+}

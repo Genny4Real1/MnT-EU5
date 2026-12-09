@@ -108,7 +108,8 @@ REPLACE_OR_CREATE:burghers = {
 	counts_towards_market_language = yes
 	
 	literacy_impact = {
-		local_monthly_development_modifier = 0.25
+		local_monthly_development_modifier = 0.50 #M&T Option C from 0.25 (literacy-driven commercial divergence)
+		local_production_efficiency = 0.10 #M&T Option C: offsets high-wage penalty in literate hubs
 		local_trades_per_burgher = 0.5
 		local_building_establishment_speed = 0.25
 	}

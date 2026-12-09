@@ -1,0 +1,15 @@
+﻿mnt_starting_buildings_variance = {
+	default = mnt_starting_buildings_historical
+
+	mnt_starting_buildings_historical = {
+		flag = general_rule
+	}
+
+	mnt_starting_buildings_dynamic = {
+		flag = general_rule
+	}
+
+	mnt_starting_buildings_high_variance = {
+		flag = general_rule
+	}
+}

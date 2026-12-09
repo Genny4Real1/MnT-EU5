@@ -1,0 +1,171 @@
+﻿# Optional Day-1 seeded probabilistic starting-building variance (controlled by game rule mnt_starting_buildings_variance).
+# Runs once in mnt_on_game_start_after_lobby after mnt_build_start_country_list and before EPBM/Wealth setup.
+# Preserves level-1 buildings (never deletes sole RGOs/guilds) and clamps additions strictly to building_max_level.
+
+mnt_apply_starting_buildings_variance = {
+	if = {
+		limit = { has_game_rule = mnt_starting_buildings_dynamic }
+		every_in_list = {
+			list = mnt_start_countries
+			every_owned_location = {
+				save_temporary_scope_as = mnt_var_location
+				set_local_variable = { name = mnt_var_loc_changed value = 0 }
+				every_buildings_in_location = {
+					limit = {
+						building_level >= 1
+						owner ?= { this = scope:mnt_var_location.owner }
+						building_type = {
+							OR = {
+								has_tag = RGO_tier_1
+								has_tag = mnt_level_cost_production
+							}
+						}
+					}
+					set_local_variable = { name = mnt_var_delta value = 0 }
+					random_list = {
+						50 = { }
+						25 = {
+							if = {
+								limit = { building_level < building_max_level }
+								set_local_variable = { name = mnt_var_delta value = 1 }
+							}
+						}
+						25 = {
+							if = {
+								limit = { building_level >= 2 }
+								set_local_variable = { name = mnt_var_delta value = -1 }
+							}
+						}
+					}
+					if = {
+						limit = { local_var:mnt_var_delta != 0 }
+						building_type = { save_temporary_scope_as = mnt_var_btype }
+						scope:mnt_var_location = {
+							change_building_level_in_location = {
+								building = scope:mnt_var_btype
+								value = local_var:mnt_var_delta
+							}
+						}
+						set_local_variable = { name = mnt_var_loc_changed value = 1 }
+					}
+				}
+				if = {
+					limit = { local_var:mnt_var_loc_changed = 1 }
+					mnt_fill_building_jobs = yes
+				}
+			}
+		}
+	}
+	else_if = {
+		limit = { has_game_rule = mnt_starting_buildings_high_variance }
+		every_in_list = {
+			list = mnt_start_countries
+			save_temporary_scope_as = mnt_var_country
+			every_province = {
+				set_local_variable = { name = mnt_var_prov_bias value = 0 }
+				random_list = {
+					30 = { set_local_variable = { name = mnt_var_prov_bias value = 1 } }
+					40 = { set_local_variable = { name = mnt_var_prov_bias value = 0 } }
+					30 = { set_local_variable = { name = mnt_var_prov_bias value = -1 } }
+				}
+				every_location_in_province = {
+					limit = { owner ?= scope:mnt_var_country }
+					save_temporary_scope_as = mnt_var_location
+					set_local_variable = { name = mnt_var_loc_changed value = 0 }
+					every_buildings_in_location = {
+						limit = {
+							building_level >= 1
+							owner ?= { this = scope:mnt_var_location.owner }
+							building_type = {
+								OR = {
+									has_tag = RGO_tier_1
+									has_tag = mnt_level_cost_production
+								}
+							}
+						}
+						set_local_variable = { name = mnt_var_delta value = 0 }
+						if = {
+							limit = { local_var:mnt_var_prov_bias = 1 }
+							random_list = {
+								35 = { }
+								45 = {
+									if = {
+										limit = { building_level < building_max_level }
+										set_local_variable = { name = mnt_var_delta value = 1 }
+									}
+								}
+								10 = {
+									set_local_variable = { name = mnt_var_headroom value = { value = building_max_level subtract = building_level } }
+									if = {
+										limit = { local_var:mnt_var_headroom >= 2 }
+										set_local_variable = { name = mnt_var_delta value = 2 }
+									}
+									else_if = {
+										limit = { local_var:mnt_var_headroom >= 1 }
+										set_local_variable = { name = mnt_var_delta value = 1 }
+									}
+								}
+								10 = {
+									if = {
+										limit = { building_level >= 2 }
+										set_local_variable = { name = mnt_var_delta value = -1 }
+									}
+								}
+							}
+						}
+						else_if = {
+							limit = { local_var:mnt_var_prov_bias = -1 }
+							random_list = {
+								40 = { }
+								10 = {
+									if = {
+										limit = { building_level < building_max_level }
+										set_local_variable = { name = mnt_var_delta value = 1 }
+									}
+								}
+								50 = {
+									if = {
+										limit = { building_level >= 2 }
+										set_local_variable = { name = mnt_var_delta value = -1 }
+									}
+								}
+							}
+						}
+						else = {
+							random_list = {
+								50 = { }
+								25 = {
+									if = {
+										limit = { building_level < building_max_level }
+										set_local_variable = { name = mnt_var_delta value = 1 }
+									}
+								}
+								25 = {
+									if = {
+										limit = { building_level >= 2 }
+										set_local_variable = { name = mnt_var_delta value = -1 }
+									}
+								}
+							}
+						}
+						if = {
+							limit = { local_var:mnt_var_delta != 0 }
+							building_type = { save_temporary_scope_as = mnt_var_btype }
+							scope:mnt_var_location = {
+								change_building_level_in_location = {
+									building = scope:mnt_var_btype
+									value = local_var:mnt_var_delta
+								}
+							}
+							set_local_variable = { name = mnt_var_loc_changed value = 1 }
+						}
+					}
+					if = {
+						limit = { local_var:mnt_var_loc_changed = 1 }
+						mnt_fill_building_jobs = yes
+					}
+				}
+			}
+		}
+	}
+}

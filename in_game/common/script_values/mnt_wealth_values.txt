@@ -677,6 +677,10 @@ mnt_building_increase_per_level_cost = {
 		value = mnt_mine_increase_per_level_cost
 	}
 	else_if = {
+		limit = { has_tag = mnt_level_cost_production }
+		value = mnt_production_increase_per_level_cost
+	}
+	else_if = {
 		limit = { has_tag = mnt_level_cost_urban_amenities }
 		value = mnt_urban_amenities_increase_per_level_cost
 	}

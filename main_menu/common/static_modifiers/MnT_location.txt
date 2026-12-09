@@ -132,7 +132,7 @@ REPLACE:prosperity = {
 	game_data = {
 		category = location
 	}
-	local_monthly_development = 0.005 #M&T from 0.004
+	local_monthly_development = 0.0025 #M&T Option C from 0.005 (prevents passive +20 dev frontier inflation)
 	local_migration_attraction = 0.1
 	local_life_expectancy = 10
 	local_population_growth = 0.002
@@ -157,11 +157,11 @@ REPLACE:development = {
 
 	local_institution_growth_modifier = 0.002
 	
-	local_construction_speed = 0.01
+	local_construction_speed = 0.005 #M&T Option C from 0.01
 	
 	#MnT removed: local_monthly_food_modifier = 0.01
 	
-	free_building_levels = 1
+	free_building_levels = 0.5 #M&T Option C from 1
 	
 	#local_max_rgo_size = 0.1		#M&T Removed 
 	
@@ -176,15 +176,15 @@ REPLACE:development = {
 	mnt_wealth_local_wage_modifier = 0.001
 	# Replaces DEVELOPMENT_SCALE_ON_DEMAND (zeroed in MnT_Defines.txt) so the
 	# development pull on demand shows as a modifier
-	local_pop_demand = 0.05
+	local_pop_demand = 0.02 #M&T Option C from 0.05 (prevents +250% demand inflation at high dev)
 
 	# RGO base size growth for each goods method
-	mnt_rgo_farming_size = 0.05
-	mnt_rgo_mining_size = 0.08
-	mnt_rgo_copper_size = 0.02 #M&T: +25% dev scaling for copper RGO cap
-	mnt_rgo_gathering_size = 0.05
-	mnt_rgo_hunting_size = 0.05
-	mnt_rgo_forestry_size = 0.05
+	mnt_rgo_farming_size = 0.025 #M&T Option C from 0.05
+	mnt_rgo_mining_size = 0.04 #M&T Option C from 0.08
+	mnt_rgo_copper_size = 0.015 #M&T Option C from 0.02 (preserves +37.5% copper edge)
+	mnt_rgo_gathering_size = 0.025 #M&T Option C from 0.05
+	mnt_rgo_hunting_size = 0.025 #M&T Option C from 0.05
+	mnt_rgo_forestry_size = 0.025 #M&T Option C from 0.05
 }
 
 REPLACE:capital = {

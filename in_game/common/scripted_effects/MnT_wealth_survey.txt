@@ -480,7 +480,11 @@ mnt_wealth_survey_update_local_gross_output = {
 	set_variable = { name = mnt_wealth_local_produced_gross_output value = local_var:mnt_wealth_local_produced_acc }
 	set_variable = {
 		name = mnt_wealth_local_gross_output
-		value = { value = local_var:mnt_wealth_local_raw_acc add = local_var:mnt_wealth_local_produced_acc }
+		value = {
+			value = local_var:mnt_wealth_local_raw_acc
+			multiply = mnt_wealth_raw_value_added_share
+			add = { value = local_var:mnt_wealth_local_produced_acc multiply = mnt_wealth_produced_value_added_share }
+		}
 	}
 
 	mnt_wealth_survey_add_subsistence_output = yes
@@ -614,9 +618,12 @@ mnt_wealth_survey_cache_market_subsistence_output = {
 			}
 		}
 
-		set_local_variable = {
-			name = mnt_wealth_subsistence_food_value
-			value = { value = food_price multiply = mnt_wealth_subsistence_food_per_peasant }
+		set_local_variable = { name = mnt_wealth_subsistence_food_value value = 0 }
+		goods:provisions = {
+			set_local_variable = {
+				name = mnt_wealth_subsistence_food_value
+				value = { value = "price_in_market(scope:mnt_wealth_subsistence_market)" multiply = mnt_wealth_subsistence_provisions_per_peasant }
+			}
 		}
 
 		location = {

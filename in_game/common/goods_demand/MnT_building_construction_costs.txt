@@ -1,11 +1,14 @@
 ﻿rgo_constructions_lumber = {
-	lumber = 0.1
+	lumber = 0.15
 
 	category = building_construction
 }
 
-# Keep the demand ID for existing Logging Camp construction.
+# Keep the demand ID for existing Logging Camp construction; add light tools/iron upkeep to stabilize construction demand.
 rgo_constructions_tools = {
+	tools = 0.05
+	iron = 0.05
+
 	category = building_construction
 }
 

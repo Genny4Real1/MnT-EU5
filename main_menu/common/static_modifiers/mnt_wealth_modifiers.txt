@@ -1,8 +1,8 @@
 ﻿mnt_wealth_investment_nobles = {
 	game_data = { category = location }
 	mnt_wealth_local_wage_modifier = 0.005
-	max_constructions_at_same_time = 0.2
-	mnt_wealth_local_max_nobles_constructions_started_per_year = 0.5
+	max_constructions_at_same_time = 0.1
+	mnt_wealth_local_max_nobles_constructions_started_per_year = 0.25
 	local_nobles_max_literacy = 2.5
 	local_levy_size_modifier = 0.1
 	local_nobles_desired_pop_scaled = 0.001
@@ -15,8 +15,8 @@
 mnt_wealth_investment_clergy = {
 	game_data = { category = location }
 	mnt_wealth_local_wage_modifier = 0.005
-	max_constructions_at_same_time = 0.2
-	mnt_wealth_local_max_clergy_constructions_started_per_year = 0.5
+	max_constructions_at_same_time = 0.1
+	mnt_wealth_local_max_clergy_constructions_started_per_year = 0.25
 	local_clergy_max_literacy = 2.5
 	local_monthly_literacy = 0.01
 	local_institution_growth_modifier = 0.025
@@ -28,8 +28,8 @@ mnt_wealth_investment_clergy = {
 mnt_wealth_investment_burghers = {
 	game_data = { category = location }
 	mnt_wealth_local_wage_modifier = 0.005
-	max_constructions_at_same_time = 0.2
-	mnt_wealth_local_max_burghers_constructions_started_per_year = 0.5
+	max_constructions_at_same_time = 0.1
+	mnt_wealth_local_max_burghers_constructions_started_per_year = 0.25
 	local_burghers_max_literacy = 2.5
 	local_market_access = 0.025
 	mnt_wealth_local_minimum_wage = 0.0025
@@ -42,8 +42,8 @@ mnt_wealth_investment_burghers = {
 mnt_wealth_investment_peasants = {
 	game_data = { category = location }
 	mnt_wealth_local_wage_modifier = 0.005
-	max_constructions_at_same_time = 0.2
-	mnt_wealth_local_max_peasants_constructions_started_per_year = 0.5
+	max_constructions_at_same_time = 0.1
+	mnt_wealth_local_max_peasants_constructions_started_per_year = 0.25
 	local_peasant_enfranchisment = 0.025
 	local_monthly_prosperity = 0.0005
 	local_peasants_max_literacy = 2.5
@@ -60,8 +60,8 @@ mnt_wealth_investment_peasants = {
 mnt_wealth_investment_dhimmi = {
 	game_data = { category = location }
 	mnt_wealth_local_wage_modifier = 0.005
-	max_constructions_at_same_time = 0.2
-	mnt_wealth_local_max_dhimmi_constructions_started_per_year = 0.5
+	max_constructions_at_same_time = 0.1
+	mnt_wealth_local_max_dhimmi_constructions_started_per_year = 0.25
 	local_pop_promotion_speed_modifier = 0.025
 	local_migration_attraction = 0.05
 	local_migration_speed = 0.025
@@ -74,8 +74,8 @@ mnt_wealth_investment_dhimmi = {
 mnt_wealth_investment_tribes = {
 	game_data = { category = location }
 	mnt_wealth_local_wage_modifier = 0.005
-	max_constructions_at_same_time = 0.2
-	mnt_wealth_local_max_tribes_constructions_started_per_year = 0.5
+	max_constructions_at_same_time = 0.1
+	mnt_wealth_local_max_tribes_constructions_started_per_year = 0.25
 	local_livestock_output_modifier = 0.05
 	local_horses_output_modifier = 0.05
 	hostile_movement_cost = -0.05
@@ -89,8 +89,8 @@ mnt_wealth_investment_tribes = {
 mnt_wealth_investment_cossacks = {
 	game_data = { category = location }
 	mnt_wealth_local_wage_modifier = 0.005
-	max_constructions_at_same_time = 0.2
-	mnt_wealth_local_max_cossacks_constructions_started_per_year = 0.5
+	max_constructions_at_same_time = 0.1
+	mnt_wealth_local_max_cossacks_constructions_started_per_year = 0.25
 	local_horses_output_modifier = 0.10
 	hostile_movement_cost = -0.05
 	local_manpower_modifier = 0.05

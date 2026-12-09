@@ -4,6 +4,7 @@ mnt_on_game_start_after_lobby = {
 	effect = {
 		# First: the initializers below iterate mnt_start_countries, not every_country.
 		mnt_build_start_country_list = yes
+		mnt_apply_starting_buildings_variance = yes
 		mnt_epbm_initialize = yes
 		mnt_wealth_initialize_economy = yes
 		mnt_occupation_initialize = yes

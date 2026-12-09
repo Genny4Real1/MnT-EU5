@@ -73,7 +73,10 @@ REPLACE_OR_CREATE:copper = {
 	default_market_price = 1.5 #M&T from 3
 	transport_cost = 1
 
-
+	# Modest burgher utensil/artisan demand floor so copper mines do not depend solely on construction bursts.
+	demand_add = {
+		burghers = 0.0005
+	}
 }
 
 REPLACE_OR_CREATE:goods_gold = {
