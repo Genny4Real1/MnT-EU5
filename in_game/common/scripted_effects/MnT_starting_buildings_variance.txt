@@ -1,74 +1,209 @@
 ﻿# Optional Day-1 seeded probabilistic starting-building variance (controlled by game rule mnt_starting_buildings_variance).
 # Runs once in mnt_on_game_start_after_lobby after mnt_build_start_country_list and before EPBM/Wealth setup.
-# Preserves level-1 buildings (never deletes sole RGOs/guilds) and clamps additions strictly to building_max_level.
+# Preserves level-1 buildings (never deletes sole RGOs/guilds), clamps additions to building_max_level,
+# and directly promotes/demotes exact worker deltas (avoiding same-tick cached employment_size_amount drift).
+
+mnt_starting_buildings_variance_apply_location = {
+	# Scope: location. Expects local_var:mnt_var_mode (1 = dynamic, 2 = high_variance) and local_var:mnt_var_prov_bias (-1/0/1).
+	save_temporary_scope_as = mnt_var_location
+	set_local_variable = { name = mnt_var_lab_delta value = 0 }
+	set_local_variable = { name = mnt_var_burg_delta value = 0 }
+	set_local_variable = { name = mnt_var_clergy_delta value = 0 }
+
+	every_buildings_in_location = {
+		limit = {
+			building_level >= 1
+			owner ?= { this = scope:mnt_var_location.owner }
+			building_type = {
+				OR = {
+					has_tag = RGO_tier_1
+					has_tag = mnt_level_cost_production
+				}
+			}
+		}
+		set_local_variable = { name = mnt_var_delta value = 0 }
+		if = {
+			limit = { local_var:mnt_var_mode = 1 }
+			if = {
+				limit = { building_level = 1 }
+				random_list = {
+					90 = { }
+					10 = {
+						if = {
+							limit = { building_level < building_max_level }
+							set_local_variable = { name = mnt_var_delta value = 1 }
+						}
+					}
+				}
+			}
+			else = {
+				random_list = {
+					50 = { }
+					25 = {
+						if = {
+							limit = { building_level < building_max_level }
+							set_local_variable = { name = mnt_var_delta value = 1 }
+						}
+					}
+					25 = {
+						set_local_variable = { name = mnt_var_delta value = -1 }
+					}
+				}
+			}
+		}
+		else = {
+			if = {
+				limit = { local_var:mnt_var_prov_bias = 1 }
+				random_list = {
+					35 = { }
+					45 = {
+						if = {
+							limit = { building_level < building_max_level }
+							set_local_variable = { name = mnt_var_delta value = 1 }
+						}
+					}
+					10 = {
+						set_local_variable = { name = mnt_var_headroom value = { value = building_max_level subtract = building_level } }
+						if = {
+							limit = { local_var:mnt_var_headroom >= 2 }
+							set_local_variable = { name = mnt_var_delta value = 2 }
+						}
+						else_if = {
+							limit = { local_var:mnt_var_headroom >= 1 }
+							set_local_variable = { name = mnt_var_delta value = 1 }
+						}
+					}
+					10 = {
+						if = {
+							limit = { building_level >= 2 }
+							set_local_variable = { name = mnt_var_delta value = -1 }
+						}
+					}
+				}
+			}
+			else_if = {
+				limit = { local_var:mnt_var_prov_bias = -1 }
+				random_list = {
+					40 = { }
+					10 = {
+						if = {
+							limit = { building_level < building_max_level }
+							set_local_variable = { name = mnt_var_delta value = 1 }
+						}
+					}
+					50 = {
+						if = {
+							limit = { building_level >= 2 }
+							set_local_variable = { name = mnt_var_delta value = -1 }
+						}
+					}
+				}
+			}
+			else = {
+				if = {
+					limit = { building_level = 1 }
+					random_list = {
+						90 = { }
+						10 = {
+							if = {
+								limit = { building_level < building_max_level }
+								set_local_variable = { name = mnt_var_delta value = 1 }
+							}
+						}
+					}
+				}
+				else = {
+					random_list = {
+						50 = { }
+						25 = {
+							if = {
+								limit = { building_level < building_max_level }
+								set_local_variable = { name = mnt_var_delta value = 1 }
+							}
+						}
+						25 = {
+							set_local_variable = { name = mnt_var_delta value = -1 }
+						}
+					}
+				}
+			}
+		}
+
+		if = {
+			limit = { local_var:mnt_var_delta != 0 }
+			set_local_variable = {
+				name = mnt_var_emp_delta
+				value = { value = building_type.employment_size multiply = local_var:mnt_var_delta }
+			}
+			if = {
+				limit = { building_pop_type = laborers }
+				change_local_variable = { name = mnt_var_lab_delta add = local_var:mnt_var_emp_delta }
+			}
+			else_if = {
+				limit = { building_pop_type = burghers }
+				change_local_variable = { name = mnt_var_burg_delta add = local_var:mnt_var_emp_delta }
+			}
+			else_if = {
+				limit = { building_pop_type = clergy }
+				change_local_variable = { name = mnt_var_clergy_delta add = local_var:mnt_var_emp_delta }
+			}
+			building_type = { save_temporary_scope_as = mnt_var_btype }
+			scope:mnt_var_location = {
+				change_building_level_in_location = {
+					building = scope:mnt_var_btype
+					value = local_var:mnt_var_delta
+				}
+			}
+		}
+	}
+
+	# Apply exact promotions or demotions directly (peasant-backed) without stale same-tick cache reads.
+	if = {
+		limit = { local_var:mnt_var_lab_delta > 0 }
+		mnt_promote_pops = { from = pop_type:peasants to = pop_type:laborers amount = local_var:mnt_var_lab_delta }
+	}
+	else_if = {
+		limit = { local_var:mnt_var_lab_delta < 0 }
+		set_local_variable = { name = mnt_var_demote value = { value = local_var:mnt_var_lab_delta multiply = -1 } }
+		mnt_promote_pops = { from = pop_type:laborers to = pop_type:peasants amount = local_var:mnt_var_demote }
+	}
+
+	if = {
+		limit = { local_var:mnt_var_burg_delta > 0 }
+		mnt_promote_pops = { from = pop_type:peasants to = pop_type:burghers amount = local_var:mnt_var_burg_delta }
+	}
+	else_if = {
+		limit = { local_var:mnt_var_burg_delta < 0 }
+		set_local_variable = { name = mnt_var_demote value = { value = local_var:mnt_var_burg_delta multiply = -1 } }
+		mnt_promote_pops = { from = pop_type:burghers to = pop_type:peasants amount = local_var:mnt_var_demote }
+	}
+
+	if = {
+		limit = { local_var:mnt_var_clergy_delta > 0 }
+		mnt_promote_pops = { from = pop_type:peasants to = pop_type:clergy amount = local_var:mnt_var_clergy_delta }
+	}
+	else_if = {
+		limit = { local_var:mnt_var_clergy_delta < 0 }
+		set_local_variable = { name = mnt_var_demote value = { value = local_var:mnt_var_clergy_delta multiply = -1 } }
+		mnt_promote_pops = { from = pop_type:clergy to = pop_type:peasants amount = local_var:mnt_var_demote }
+	}
+}
 
 mnt_apply_starting_buildings_variance = {
 	if = {
 		limit = { has_game_rule = mnt_starting_buildings_dynamic }
+		set_local_variable = { name = mnt_var_mode value = 1 }
+		set_local_variable = { name = mnt_var_prov_bias value = 0 }
 		every_in_list = {
 			list = mnt_start_countries
 			every_owned_location = {
-				save_temporary_scope_as = mnt_var_location
-				set_local_variable = { name = mnt_var_loc_changed value = 0 }
-				every_buildings_in_location = {
-					limit = {
-						building_level >= 1
-						owner ?= { this = scope:mnt_var_location.owner }
-						building_type = {
-							OR = {
-								has_tag = RGO_tier_1
-								has_tag = mnt_level_cost_production
-							}
-						}
-					}
-					set_local_variable = { name = mnt_var_delta value = 0 }
-					if = {
-						limit = { building_level = 1 }
-						random_list = {
-							90 = { }
-							10 = {
-								if = {
-									limit = { building_level < building_max_level }
-									set_local_variable = { name = mnt_var_delta value = 1 }
-								}
-							}
-						}
-					}
-					else = {
-						random_list = {
-							50 = { }
-							25 = {
-								if = {
-									limit = { building_level < building_max_level }
-									set_local_variable = { name = mnt_var_delta value = 1 }
-								}
-							}
-							25 = {
-								set_local_variable = { name = mnt_var_delta value = -1 }
-							}
-						}
-					}
-					if = {
-						limit = { local_var:mnt_var_delta != 0 }
-						building_type = { save_temporary_scope_as = mnt_var_btype }
-						scope:mnt_var_location = {
-							change_building_level_in_location = {
-								building = scope:mnt_var_btype
-								value = local_var:mnt_var_delta
-							}
-						}
-						set_local_variable = { name = mnt_var_loc_changed value = 1 }
-					}
-				}
-				if = {
-					limit = { local_var:mnt_var_loc_changed = 1 }
-					mnt_fill_building_jobs = yes
-				}
+				mnt_starting_buildings_variance_apply_location = yes
 			}
 		}
 	}
 	else_if = {
 		limit = { has_game_rule = mnt_starting_buildings_high_variance }
+		set_local_variable = { name = mnt_var_mode value = 2 }
 		every_in_list = {
 			list = mnt_start_countries
 			save_temporary_scope_as = mnt_var_country
@@ -81,100 +216,7 @@ mnt_apply_starting_buildings_variance = {
 				}
 				every_location_in_province = {
 					limit = { owner ?= scope:mnt_var_country }
-					save_temporary_scope_as = mnt_var_location
-					set_local_variable = { name = mnt_var_loc_changed value = 0 }
-					every_buildings_in_location = {
-						limit = {
-							building_level >= 1
-							owner ?= { this = scope:mnt_var_location.owner }
-							building_type = {
-								OR = {
-									has_tag = RGO_tier_1
-									has_tag = mnt_level_cost_production
-								}
-							}
-						}
-						set_local_variable = { name = mnt_var_delta value = 0 }
-						if = {
-							limit = { local_var:mnt_var_prov_bias = 1 }
-							random_list = {
-								35 = { }
-								45 = {
-									if = {
-										limit = { building_level < building_max_level }
-										set_local_variable = { name = mnt_var_delta value = 1 }
-									}
-								}
-								10 = {
-									set_local_variable = { name = mnt_var_headroom value = { value = building_max_level subtract = building_level } }
-									if = {
-										limit = { local_var:mnt_var_headroom >= 2 }
-										set_local_variable = { name = mnt_var_delta value = 2 }
-									}
-									else_if = {
-										limit = { local_var:mnt_var_headroom >= 1 }
-										set_local_variable = { name = mnt_var_delta value = 1 }
-									}
-								}
-								10 = {
-									if = {
-										limit = { building_level >= 2 }
-										set_local_variable = { name = mnt_var_delta value = -1 }
-									}
-								}
-							}
-						}
-						else_if = {
-							limit = { local_var:mnt_var_prov_bias = -1 }
-							random_list = {
-								40 = { }
-								10 = {
-									if = {
-										limit = { building_level < building_max_level }
-										set_local_variable = { name = mnt_var_delta value = 1 }
-									}
-								}
-								50 = {
-									if = {
-										limit = { building_level >= 2 }
-										set_local_variable = { name = mnt_var_delta value = -1 }
-									}
-								}
-							}
-						}
-						else = {
-							random_list = {
-								50 = { }
-								25 = {
-									if = {
-										limit = { building_level < building_max_level }
-										set_local_variable = { name = mnt_var_delta value = 1 }
-									}
-								}
-								25 = {
-									if = {
-										limit = { building_level >= 2 }
-										set_local_variable = { name = mnt_var_delta value = -1 }
-									}
-								}
-							}
-						}
-						if = {
-							limit = { local_var:mnt_var_delta != 0 }
-							building_type = { save_temporary_scope_as = mnt_var_btype }
-							scope:mnt_var_location = {
-								change_building_level_in_location = {
-									building = scope:mnt_var_btype
-									value = local_var:mnt_var_delta
-								}
-							}
-							set_local_variable = { name = mnt_var_loc_changed value = 1 }
-						}
-					}
-					if = {
-						limit = { local_var:mnt_var_loc_changed = 1 }
-						mnt_fill_building_jobs = yes
-					}
+					mnt_starting_buildings_variance_apply_location = yes
 				}
 			}
 		}

@@ -8,6 +8,6 @@
  setting_mnt_starting_buildings_historical: "Historical"
  setting_mnt_starting_buildings_historical_desc: "Every [location|e] starts with its fixed 1337 RGO and urban production [buildings|e]."
  setting_mnt_starting_buildings_dynamic: "Dynamic"
- setting_mnt_starting_buildings_dynamic_desc: "Applies seeded local variance to starting RGO and urban production [building|e] levels at game start for higher replayability. Keeps total world output balanced and preserves level-1 buildings."
+ setting_mnt_starting_buildings_dynamic_desc: "Changes starting RGO and urban production [building|e] levels slightly at random in each [location|e]. Never removes a level-1 [building|e]."
  setting_mnt_starting_buildings_high_variance: "High Variance"
- setting_mnt_starting_buildings_high_variance_desc: "Applies seeded regional and local variance to starting RGO and urban production [building|e] levels at game start. Creates different booming and subdued trade hubs in every campaign while preserving level-1 buildings."
+ setting_mnt_starting_buildings_high_variance_desc: "Changes starting RGO and urban production [building|e] levels strongly at random across provinces and [locations|e], creating different rich and poor trade hubs each campaign. Never removes a level-1 [building|e]."
