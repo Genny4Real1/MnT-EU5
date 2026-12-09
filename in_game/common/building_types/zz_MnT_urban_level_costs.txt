@@ -804,8 +804,8 @@ INJECT:mnt_fprod_winery_manufactory = {
 }
 
 INJECT:mnt_fprod_mnt_coal_works = {
-	increase_per_level_cost = mnt_mine_increase_per_level_cost
-	custom_tags = { mnt_level_cost_mine }
+	increase_per_level_cost = mnt_rgo_increase_per_level_cost
+	custom_tags = { mnt_level_cost_rgo }
 }
 
 INJECT:mnt_fprod_mnt_copper_works = {

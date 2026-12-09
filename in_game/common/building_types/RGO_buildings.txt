@@ -589,7 +589,7 @@ mnt_clay_works = {
 	}
 
 	build_time = build_time_RGO
-	construction_demand = rgo_constructions_tier2_works
+	construction_demand = rgo_constructions_lumber
 }
 
 RGO_building_cloves = {
@@ -656,7 +656,7 @@ RGO_building_coal = {
 	is_foreign = no
 	pop_type = laborers
 	important_for_AI = yes
-	custom_tags = { RGO_tier_1 mnt_employs_laborers mnt_price_expand_rgo_mining mnt_level_cost_mine mnt_output_coal }
+	custom_tags = { RGO_tier_1 mnt_employs_laborers mnt_price_expand_rgo_mining mnt_level_cost_rgo mnt_output_coal }
 	max_levels = rgo_coal_max_level
 
 	employment_size = employment_size_RGO
@@ -669,7 +669,7 @@ RGO_building_coal = {
 	megalopolis = yes
 
 	price = expand_rgo_mining
-	increase_per_level_cost = mnt_mine_increase_per_level_cost
+	increase_per_level_cost = mnt_rgo_increase_per_level_cost
 	
 	location_potential = { raw_material = goods:coal }
 	allow = { owner.modifier:can_extract_coal = yes }
@@ -2474,7 +2474,7 @@ mnt_timber_works = {
 	}
 
 	build_time = build_time_RGO
-	construction_demand = rgo_constructions_tier2_works
+	construction_demand = rgo_constructions_tools
 }
 
 #RGO_building_maize = {
@@ -4772,7 +4772,7 @@ mnt_coal_works = {
 	is_foreign = no
 	pop_type = laborers
 	important_for_AI = yes
-	custom_tags = { RGO_tier_1 mnt_employs_laborers mnt_price_expand_rgo_mining mnt_level_cost_mine mnt_output_coal }
+	custom_tags = { RGO_tier_1 mnt_employs_laborers mnt_price_expand_rgo_mining mnt_level_cost_rgo mnt_output_coal }
 	max_levels = rgo_coal_max_level
 	employment_size = employment_size_RGO_tier_2
 	category = rgo_building_category
@@ -4783,7 +4783,7 @@ mnt_coal_works = {
 	megalopolis = yes
 
 	price = expand_rgo_mining
-	increase_per_level_cost = mnt_mine_increase_per_level_cost
+	increase_per_level_cost = mnt_rgo_increase_per_level_cost
 
 	location_potential = { raw_material = goods:coal }
 	allow = { owner.modifier:can_extract_coal = yes }

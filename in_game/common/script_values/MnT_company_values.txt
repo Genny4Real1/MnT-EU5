@@ -68,7 +68,7 @@ mnt_company_depot_location_score = {
 		}
 		add = {
 			value = var:mnt_wealth_local_gross_output
-			multiply = 1.5
+			multiply = 2.25
 			max = 80
 		}
 	}

@@ -22,7 +22,7 @@ mnt_wealth_map_mode_wealth_pool_floor = 500
 mnt_wealth_map_mode_wage_rate_floor = 0.05
 # The gross output map mode colors each location against the largest gross output in the world. The top of its
 # scale never drops below this, in gold a month, so a poor world does not look rich.
-mnt_wealth_map_mode_gross_output_floor = 50
+mnt_wealth_map_mode_gross_output_floor = 35
 # The estate capital flow map mode colors each location against the largest flow in the world. The top of its
 # scale never drops below this, in gold a month, so small flows do not look large.
 mnt_wealth_map_mode_estate_capital_flow_floor = 1

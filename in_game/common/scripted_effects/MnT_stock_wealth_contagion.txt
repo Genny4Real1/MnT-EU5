@@ -1353,11 +1353,11 @@ mnt_stock_compute_host_city_growth_adj = {
 
 	set_local_variable = { name = mnt_sw_g_adj value = 0 }
 	set_local_variable = { name = mnt_sw_avg_go value = 0 }
-	set_local_variable = { name = mnt_sw_go_norm value = 25 }
+	set_local_variable = { name = mnt_sw_go_norm value = 17.5 }
 	if = {
 		limit = {
 			has_global_variable = mnt_wealth_map_mode_max_gross_output_total
-			global_var:mnt_wealth_map_mode_max_gross_output_total > 50
+			global_var:mnt_wealth_map_mode_max_gross_output_total > 35
 		}
 		set_local_variable = {
 			name = mnt_sw_go_norm

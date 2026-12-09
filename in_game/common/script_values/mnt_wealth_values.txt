@@ -924,7 +924,7 @@ mnt_wealth_estate_building_budget = {
 # The spendable budget the estate can plan with here: budget_share of (wealth + plan_income_months of net income),
 # in the same units as mnt_wealth_estate_building_budget and mnt_wealth_estate_building_required_budget.
 mnt_wealth_estate_building_plan_budget = {
-	value = mnt_wealth_get_estate_monthly_net_income
+	value = { value = mnt_wealth_get_estate_monthly_net_income min = 0 }
 	multiply = mnt_wealth_estate_building_plan_income_months
 	add = mnt_wealth_get_estate_wealth
 	multiply = mnt_wealth_estate_building_budget_share

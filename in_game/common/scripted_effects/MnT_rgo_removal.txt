@@ -75,11 +75,18 @@ mnt_fill_building_jobs = {
 
 
 REPLACE:cc_setup_new_town = {
+	# Ensure newly founded colonial capitals sustain L1 starter clay/lumber RGOs under Option C's town cap curve.
+	if = {
+		limit = { development < 5 }
+		change_development = { value = 5 subtract = development }
+	}
 	set_local_variable = { name = mnt_fill_amount value = advanced_peasant_building_employment }
 	if = {
 		limit = {
 			has_variable = mnt_rgo_elig_clay
 			rgo_clay_max_level >= 1
+			NOT = { has_building_with_at_least_one_level = RGO_building_clay }
+			NOT = { has_building_with_at_least_one_level = mnt_clay_works }
 		}
 		if = {
 			limit = { owner ?= { has_advance = construction_speed_renaissance } }
@@ -95,6 +102,8 @@ REPLACE:cc_setup_new_town = {
 		limit = {
 			has_variable = mnt_rgo_elig_lumber
 			rgo_lumber_max_level >= 1
+			NOT = { has_building_with_at_least_one_level = RGO_building_lumber }
+			NOT = { has_building_with_at_least_one_level = mnt_timber_works }
 		}
 		if = {
 			limit = { owner ?= { has_advance = rgo_size_advance_renaissance } }

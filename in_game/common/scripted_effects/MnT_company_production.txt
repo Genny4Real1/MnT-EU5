@@ -1708,9 +1708,9 @@ mnt_company_fprod_quarterly_repatriation = {
 				}
 			}
 			mnt_company_sync_factory_remittance_ledger = yes
-			# Quarterly staggered capital deployment: depots/Entrepots first (when >= 350/500g & solvent), then factories (>= 200g).
-			mnt_company_expand_depots = yes
+			# Quarterly staggered capital deployment: factories first (respecting Option C level-scaled costs), then depots/Entrepots.
 			mnt_company_ai_manage_foreign_factories = yes
+			mnt_company_expand_depots = yes
 			if = {
 				limit = { local_var:mnt_fprod_lvls > 0 }
 				change_local_variable = { name = mnt_fprod_tick_cos add = 1 }
@@ -1875,7 +1875,7 @@ mnt_company_ai_manage_foreign_factories = {
 									at_war = yes
 									any_owned_location = {
 										has_variable = mnt_wealth_pool
-										var:mnt_wealth_pool < 350
+										var:mnt_wealth_pool < 250
 									}
 								}
 							}
@@ -1917,7 +1917,7 @@ mnt_company_ai_manage_foreign_factories = {
 										if = {
 											limit = {
 												has_variable = mnt_wealth_pool
-												var:mnt_wealth_pool < 400
+												var:mnt_wealth_pool < 300
 											}
 											add = 40
 										}
@@ -2018,7 +2018,7 @@ mnt_company_ai_manage_foreign_factories = {
 										if = {
 											limit = {
 												has_variable = mnt_wealth_pool
-												var:mnt_wealth_pool < 400
+												var:mnt_wealth_pool < 300
 											}
 											add = 40
 										}
@@ -2120,7 +2120,7 @@ mnt_company_ai_manage_foreign_factories = {
 									}
 								}
 								order_by = mnt_company_depot_location_score
-								max = 2
+								max = 4
 								check_range_bounds = no
 								if = {
 									limit = {
@@ -2197,7 +2197,7 @@ mnt_company_ai_manage_foreign_factories = {
 									}
 								}
 								order_by = mnt_company_depot_location_score
-								max = 2
+								max = 4
 								check_range_bounds = no
 								if = {
 									limit = {
@@ -2779,6 +2779,20 @@ mnt_fprod_buyout_domestic_building = {
 		}
 		location = { save_temporary_scope_as = mnt_buyout_loc }
 		location.owner = { save_temporary_scope_as = mnt_buyout_host }
+		building_type = { save_temporary_scope_as = mnt_buyout_dom_bt }
+		set_local_variable = {
+			name = mnt_buyout_repl_floor
+			value = {
+				value = 1
+				add = {
+					value = building_level
+					scope:mnt_buyout_dom_bt = { multiply = mnt_building_increase_per_level_cost }
+				}
+				multiply = scope:mnt_buyout_dom_bt.building_base_cost_in_gold
+				multiply = 0.75
+				min = 150
+			}
+		}
 		set_local_variable = {
 			name = mnt_buyout_price
 			value = {
@@ -2788,8 +2802,8 @@ mnt_fprod_buyout_domestic_building = {
 					min = 0
 					multiply = 36
 				}
-				min = 150
-				max = 900
+				min = local_var:mnt_buyout_repl_floor
+				max = 2000
 			}
 		}
 		if = {

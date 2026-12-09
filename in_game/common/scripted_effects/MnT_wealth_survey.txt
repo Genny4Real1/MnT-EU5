@@ -639,7 +639,7 @@ mnt_wealth_survey_cache_market_subsistence_output = {
 			}
 			set_variable = {
 				name = mnt_wealth_subsistence_output_per_slave
-				value = local_var:mnt_wealth_base_goods_value
+				value = { value = local_var:mnt_wealth_base_goods_value add = local_var:mnt_wealth_subsistence_food_value }
 				days = mnt_wealth_subsistence_output_cache_days
 			}
 		}
