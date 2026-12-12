@@ -76,7 +76,7 @@
  RGO_building_elephants: "Elephant Enclosure"
  RGO_building_elephants_desc: "$elephants_desc$"
  PM_RGO_elephants_basic: "Grazing"
- PM_RGO_elephants_wheat: "Breeding (Wheat)"
+ PM_RGO_elephants_wheat: "Breeding ($wheat$)"
  PM_RGO_elephants_rice: "PM RGO elephants rice"
  PM_RGO_elephants_millet: "PM RGO elephants millet"
  PM_RGO_elephants_maize: "PM RGO elephants maize"
@@ -119,7 +119,7 @@
  PM_RGO_horses_tool_normal_rice: "PM RGO horses tool normal rice"
  PM_RGO_horses_tool_normal_maize: "PM RGO horses tool normal maize"
  PM_RGO_horses_basic: "Grazing"
- PM_RGO_horses_wheat: "Breeding (Wheat)"
+ PM_RGO_horses_wheat: "Breeding ($wheat$)"
 
  RGO_building_incense: "Incense Grove"
  RGO_building_incense_desc: "$incense_desc$"
@@ -150,7 +150,7 @@
  RGO_building_livestock: "Ranch"
  RGO_building_livestock_desc: "$livestock_desc$"
  PM_RGO_livestock_basic: "Grazing"
- PM_RGO_livestock_wheat: "Breeding (Wheat)"
+ PM_RGO_livestock_wheat: "Breeding ($wheat$)"
 
  RGO_building_lumber: "Logging Camp"
  RGO_building_lumber_desc: "$lumber_desc$"
@@ -285,10 +285,10 @@
  PM_RGO_tobacco_basic: "Basic gathering" # TODO: PM Desc
  PM_RGO_tobacco_normal: "Tobacco farming"
 
- RGO_building_wheat: "Wheat Field"
+ RGO_building_wheat: "Staple Crop Farm"
  RGO_building_wheat_desc: "$wheat_desc$"
  PM_RGO_wheat_basic: "Basic gathering" # TODO: PM Desc
- PM_RGO_wheat_normal: "Wheat Farming"
+ PM_RGO_wheat_normal: "Staple Crop Farming"
 
  RGO_building_wild_game: "Hunting Lodge"
  RGO_building_wild_game_desc: "$wild_game_desc$"
@@ -402,7 +402,7 @@
  PM_RGO_alum_integrated_wood_desc: "Bringing extraction, boiling and crystallization together allows us to produce $alum$ on a greater scale. These works require well-maintained equipment and a steady supply of firewood."
  PM_RGO_alum_integrated_coal: "Alum Works (Coal)"
  PM_RGO_alum_integrated_coal_desc: "Coal provides the heat needed to boil large quantities of alum liquor. With extraction and crystallization organized in the same works, we can supply more $alum$ to our industries."
- PM_RGO_horses_managed_wheat: "Stud Breeding (Wheat)"
+ PM_RGO_horses_managed_wheat: "Stud Breeding ($wheat$)"
  PM_RGO_horses_managed_wheat_desc: "Careful selection of breeding stock and attentive care produce healthy $horses$. Supplementary feed of $wheat$ and $legumes$ helps our studs supply more animals for farm, road and battlefield."
  PM_MNT_RGO_horses_managed_millet: "Stud Breeding (Millet)"
  PM_MNT_RGO_horses_managed_millet_desc: "Careful selection of breeding stock and attentive care produce healthy $horses$. Supplementary feed of $millet$ and $legumes$ helps our studs supply more animals for farm, road and battlefield."

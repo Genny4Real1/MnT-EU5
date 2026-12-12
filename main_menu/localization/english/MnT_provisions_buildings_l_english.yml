@@ -24,7 +24,7 @@
  forest_village_game: "Hunting"
  forest_village_provisions: "Game into Provisions"
 
- PM_RGO_wheat_provisions: "Wheat into Provisions"
+ PM_RGO_wheat_provisions: "$wheat$ into Provisions"
  PM_RGO_wheat_spare_labor: "Extra harvest"
  PM_RGO_fish_provisions_salted: "On-Site Salted Fish"
  PM_RGO_fish_provisions_smoked: "On-Site Smoked Fish"
