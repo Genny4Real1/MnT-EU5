@@ -60,6 +60,10 @@ REPLACE:local_governor = {
 					has_building_with_at_least_one_level = naval_governor
 				}
 			}
+			owner ?= {
+				is_ai = yes
+				is_during_bankruptcy = yes
+			}
 			AND = {
 				location = {
 					has_road_to_capital = no
@@ -172,6 +176,10 @@ mnt_local_governor_t2 = {
 					has_building_with_at_least_one_level = naval_governor
 				}
 			}
+			owner ?= {
+				is_ai = yes
+				is_during_bankruptcy = yes
+			}
 			AND = {
 				location = {
 					has_road_to_capital = no
@@ -281,6 +289,10 @@ mnt_local_governor_t3 = {
 	remove_if = {
 		OR = {
 			location = { is_capital = yes }
+			owner ?= {
+				is_ai = yes
+				is_during_bankruptcy = yes
+			}
 			AND = {
 				location = {
 					has_road_to_capital = no
@@ -409,6 +421,10 @@ REPLACE:naval_governor = {
 		OR = {
 			location = { is_capital = yes }
 			location = { has_building_with_at_least_one_level = mnt_local_governor_t3 }
+			owner ?= {
+				is_ai = yes
+				is_during_bankruptcy = yes
+			}
 			AND = {
 				location = {
 					has_owner = yes
