@@ -1,0 +1,20 @@
+﻿l_english:
+ # MnT merges wheat, rice, maize, millet (sturdy grains), and potatoes into the unified `wheat` good.
+ # Overriding `wheat` here updates all vanilla `$wheat$` and `[ShowGoodsName('wheat')]` strings (e.g. `Staple Crops Output`).
+ wheat: "Staple Crops"
+ wheat_desc: "Staple crops encompass the primary agricultural harvests—wheat, rice, maize, millet, rye, barley, and tubers—that form the foundation of human diets and animal fodder across the world. A shortage of staple crops swiftly drives up the cost of provisions and brings hunger and unrest."
+
+ # Vanilla modifier names that hardcoded "Wheat" instead of `$wheat$`
+ MODIFIER_TYPE_NAME_can_extract_wheat: "Can Farm $wheat$"
+ MODIFIER_TYPE_NAME_wheat_impacts_inflation: "$wheat$ Impacts Inflation"
+ MODIFIER_TYPE_NAME_wheat_used_for_minting: "$wheat$ Used for Coins"
+
+ # Vanilla building & production method names that hardcoded "Wheat"
+ granary_maintenance: "Staple Crop Granaries"
+ wheat_liquor_guild: "Staple Crop Distillery"
+ wheat_liquor_guild_maintenance: "Distill $wheat$"
+ wheat_distillery_maintenance: "Distill $wheat$"
+ wheat_liquor_workshop_maintenance: "$wheat$ Liquor Workshops"
+ wheat_distillery_mill_maintenance: "$wheat$ Distillery Mills"
+ wheat_brewery_maintenance: "$wheat$ Breweries"
+ wheat_beer_workshop_maintenance: "$wheat$ Beer Workshops"
