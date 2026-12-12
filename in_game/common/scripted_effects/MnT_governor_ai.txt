@@ -1,0 +1,739 @@
+﻿# MEIOU & Taxes - Optimal-Transport / Facility-Location Governor AI
+# Replaces vanilla's blind HandleProximityBuildings for AI countries with a greedy submodular
+# marginal-ROI solver over the country's real road/maritime proximity graph.
+#
+# For every eligible urban site i (town/city/megalopolis) and legally unlocked tier t in {T1=30, T2=50, Naval=55, T3=70}:
+#   NetROI(i, t) = tau_eff * sum_{j in area(i), owned} w_j * max(0, (S_t - d(i, j)) - proximity(j))
+#                  - DeltaC_t - (BuildCost_t / 240)
+# where w_j = location_potential_tax_base(j), d(i, j) is road/maritime distance decay (unified port-to-port
+# sea-lane decay for all coastal hubs), DeltaC_t is incremental inflation-scaled Crown salary + goods upkeep
+# (so T1->T2->T3 upgrades are priced incrementally), and BuildCost_t / 240 amortizes upfront gold over 20 years.
+# Building one governor at a time (blocked while any governor is under construction, plus 3-year cooldown) lets EU5
+# recompute exact proximity on the real transport graph before the next greedy step.
+# Also includes a fiscal-distress downsizing pass that dismantles negative-ROI or overshadowed governors.
+
+mnt_governor_ai_tick = {
+	# Country scope, AI only, peacetime, not during bankruptcy, not on cooldown (checked in trigger).
+	save_temporary_scope_as = mnt_gov_country
+	save_temporary_scope_as = actor
+
+	# Compute inflation-scaled total monthly cost per tier: Crown salary * inflation + estimated goods upkeep.
+	set_local_variable = { name = mnt_gov_infl value = mnt_epbm_inflation_factor }
+	set_local_variable = {
+		name = mnt_gov_cost_t1
+		value = { value = 10 multiply = local_var:mnt_gov_infl add = 4.5 }
+	}
+	set_local_variable = {
+		name = mnt_gov_cost_t2
+		value = { value = 25 multiply = local_var:mnt_gov_infl add = 11.5 }
+	}
+	set_local_variable = {
+		name = mnt_gov_cost_nav
+		value = { value = 25 multiply = local_var:mnt_gov_infl add = 12.0 }
+	}
+	set_local_variable = {
+		name = mnt_gov_cost_t3
+		value = { value = 55 multiply = local_var:mnt_gov_infl add = 26.0 }
+	}
+
+	# Phase 1: Fiscal-distress downsizing (peaceful deficit + low cash or >1yr debt).
+	set_local_variable = { name = mnt_gov_acted value = 0 }
+	if = {
+		limit = {
+			monthly_balance < -2
+			OR = {
+				gold < 150
+				total_debt > { value = monthly_income_total multiply = 12 }
+			}
+			OR = {
+				total_effective_building_levels:local_governor > 0
+				total_effective_building_levels:mnt_local_governor_t2 > 0
+				total_effective_building_levels:naval_governor > 0
+				total_effective_building_levels:mnt_local_governor_t3 > 0
+			}
+		}
+		mnt_governor_ai_maybe_downsize = yes
+	}
+
+	# Phase 2: Optimal-transport greedy placement / upgrade (peaceful surplus, no governor already under construction).
+	if = {
+		limit = {
+			local_var:mnt_gov_acted = 0
+			num_locations >= 4
+			country_tax_base >= 40
+			monthly_balance >= 16
+			exists = capital
+			NOT = {
+				any_owned_non_rural_location = {
+					OR = {
+						has_building = building_type:local_governor
+						has_building = building_type:mnt_local_governor_t2
+						has_building = building_type:naval_governor
+						has_building = building_type:mnt_local_governor_t3
+					}
+					any_buildings_in_location = {
+						building_levels_under_construction >= 1
+						OR = {
+							building_type = building_type:local_governor
+							building_type = building_type:mnt_local_governor_t2
+							building_type = building_type:naval_governor
+							building_type = building_type:mnt_local_governor_t3
+						}
+					}
+				}
+			}
+		}
+		# Check unlocked tiers and dynamic upfront cash reserves (base gold cost * inflation * 1.4 + 200 buffer)
+		# once at country scope so construct_building never pushes an AI into forced debt.
+		set_local_variable = { name = mnt_gov_can_t1 value = 0 }
+		set_local_variable = { name = mnt_gov_can_t2 value = 0 }
+		set_local_variable = { name = mnt_gov_can_nav value = 0 }
+		set_local_variable = { name = mnt_gov_can_t3 value = 0 }
+		set_local_variable = { name = mnt_gov_gold value = gold }
+
+		if = {
+			limit = { can_build_building = building_type:local_governor }
+			building_type:local_governor = { set_local_variable = { name = mnt_gov_bprice_t1 value = building_base_cost_in_gold } }
+			set_local_variable = {
+				name = mnt_gov_res_t1
+				value = { value = local_var:mnt_gov_bprice_t1 multiply = local_var:mnt_gov_infl multiply = 1.4 add = 200 min = 400 }
+			}
+			set_local_variable = {
+				name = mnt_gov_amort_t1
+				value = { value = local_var:mnt_gov_bprice_t1 multiply = local_var:mnt_gov_infl divide = 240 }
+			}
+			if = {
+				limit = { local_var:mnt_gov_gold >= local_var:mnt_gov_res_t1 }
+				set_local_variable = { name = mnt_gov_can_t1 value = 1 }
+			}
+		}
+		if = {
+			limit = { can_build_building = building_type:mnt_local_governor_t2 }
+			building_type:mnt_local_governor_t2 = { set_local_variable = { name = mnt_gov_bprice_t2 value = building_base_cost_in_gold } }
+			set_local_variable = {
+				name = mnt_gov_res_t2
+				value = { value = local_var:mnt_gov_bprice_t2 multiply = local_var:mnt_gov_infl multiply = 1.4 add = 200 min = 500 }
+			}
+			set_local_variable = {
+				name = mnt_gov_amort_t2
+				value = { value = local_var:mnt_gov_bprice_t2 multiply = local_var:mnt_gov_infl divide = 240 }
+			}
+			if = {
+				limit = { local_var:mnt_gov_gold >= local_var:mnt_gov_res_t2 }
+				set_local_variable = { name = mnt_gov_can_t2 value = 1 }
+			}
+		}
+		if = {
+			limit = {
+				can_build_building = building_type:naval_governor
+				modifier:num_naval_governors > 0
+				total_building_levels_including_construction:naval_governor < modifier:num_naval_governors
+			}
+			building_type:naval_governor = { set_local_variable = { name = mnt_gov_bprice_nav value = building_base_cost_in_gold } }
+			set_local_variable = {
+				name = mnt_gov_res_nav
+				value = { value = local_var:mnt_gov_bprice_nav multiply = local_var:mnt_gov_infl multiply = 1.4 add = 200 min = 500 }
+			}
+			set_local_variable = {
+				name = mnt_gov_amort_nav
+				value = { value = local_var:mnt_gov_bprice_nav multiply = local_var:mnt_gov_infl divide = 240 }
+			}
+			if = {
+				limit = { local_var:mnt_gov_gold >= local_var:mnt_gov_res_nav }
+				set_local_variable = { name = mnt_gov_can_nav value = 1 }
+			}
+		}
+		if = {
+			limit = { can_build_building = building_type:mnt_local_governor_t3 }
+			building_type:mnt_local_governor_t3 = { set_local_variable = { name = mnt_gov_bprice_t3 value = building_base_cost_in_gold } }
+			set_local_variable = {
+				name = mnt_gov_res_t3
+				value = { value = local_var:mnt_gov_bprice_t3 multiply = local_var:mnt_gov_infl multiply = 1.4 add = 300 min = 1000 }
+			}
+			set_local_variable = {
+				name = mnt_gov_amort_t3
+				value = { value = local_var:mnt_gov_bprice_t3 multiply = local_var:mnt_gov_infl divide = 240 }
+			}
+			if = {
+				limit = { local_var:mnt_gov_gold >= local_var:mnt_gov_res_t3 }
+				set_local_variable = { name = mnt_gov_can_t3 value = 1 }
+			}
+		}
+
+		if = {
+			limit = {
+				OR = {
+					local_var:mnt_gov_can_t1 = 1
+					local_var:mnt_gov_can_t2 = 1
+					local_var:mnt_gov_can_nav = 1
+					local_var:mnt_gov_can_t3 = 1
+				}
+			}
+			set_local_variable = { name = mnt_gov_bal value = monthly_balance }
+			set_local_variable = { name = mnt_gov_best_roi value = 2.0 }
+			set_local_variable = { name = mnt_gov_best_tier value = 0 }
+
+			# Evaluate every eligible urban (town/city/megalopolis) site in a single country sweep.
+			every_owned_non_rural_location = {
+				limit = {
+					controller ?= scope:mnt_gov_country
+					is_capital = no
+					is_historical_capital = no
+					exists = province
+					exists = area
+					num_civil_constructions < mnt_wealth_estate_max_location_construction_queue
+					OR = {
+						has_road_to_capital = yes
+						is_port = yes
+					}
+					NOR = {
+						has_building = building_type:mnt_local_governor_t3
+						has_building = building_type:lieutenancy
+						has_building = building_type:italian_administration_center
+					}
+					OR = {
+						has_proximity_source_building = no
+						has_building = building_type:bailiff
+						has_building = building_type:local_governor
+						has_building = building_type:mnt_local_governor_t2
+						has_building = building_type:naval_governor
+					}
+				}
+				mnt_governor_ai_score_candidate = yes
+			}
+
+			if = {
+				limit = {
+					local_var:mnt_gov_best_tier > 0
+					exists = scope:mnt_gov_best_loc
+				}
+				mnt_governor_ai_start_best = yes
+			}
+		}
+	}
+
+	# Cooldown: 3 years if we started a governor (so it finishes and updates real proximity before next greedy step),
+	# 2 years otherwise (700 < 730 days to avoid skipping an extra yearly pulse).
+	if = {
+		limit = { local_var:mnt_gov_acted = 1 }
+		set_variable = { name = mnt_gov_ai_cooldown value = yes days = 1060 }
+	}
+	else = {
+		set_variable = { name = mnt_gov_ai_cooldown value = yes days = 700 }
+	}
+}
+
+mnt_governor_ai_score_candidate = {
+	# Location scope. Evaluates all legally eligible governor tiers at this urban site in ONE area pass.
+	# Updates scope:mnt_gov_best_loc, local_var:mnt_gov_best_tier (1=T1, 2=T2, 3=Naval, 4=T3), local_var:mnt_gov_best_roi.
+	save_temporary_scope_as = mnt_gov_cand
+
+	# Identify existing completed governor tier here (if upgrading in place).
+	set_local_variable = { name = mnt_gov_cur_tier value = 0 }
+	set_local_variable = { name = mnt_gov_cur_cost value = 0 }
+	if = {
+		limit = { has_building_with_at_least_one_level = naval_governor }
+		set_local_variable = { name = mnt_gov_cur_tier value = 3 }
+		set_local_variable = { name = mnt_gov_cur_cost value = local_var:mnt_gov_cost_nav }
+	}
+	else_if = {
+		limit = { has_building_with_at_least_one_level = mnt_local_governor_t2 }
+		set_local_variable = { name = mnt_gov_cur_tier value = 2 }
+		set_local_variable = { name = mnt_gov_cur_cost value = local_var:mnt_gov_cost_t2 }
+	}
+	else_if = {
+		limit = { has_building_with_at_least_one_level = local_governor }
+		set_local_variable = { name = mnt_gov_cur_tier value = 1 }
+		set_local_variable = { name = mnt_gov_cur_cost value = local_var:mnt_gov_cost_t1 }
+	}
+
+	# Avoid placing a brand-new governor immediately adjacent to an existing non-bailiff proximity source.
+	if = {
+		limit = {
+			OR = {
+				local_var:mnt_gov_cur_tier > 0
+				NOT = {
+					any_neighbor_location = {
+						owner ?= scope:mnt_gov_country
+						has_proximity_source_building = yes
+						NOT = { has_building = building_type:bailiff }
+					}
+				}
+			}
+		}
+		# Determine which tiers are physically legal, affordable (monthly_balance >= 1.25 * delta_cost),
+		# and offer meaningful local proximity lift (proximity < S_t - 8).
+		set_local_variable = { name = mnt_gov_try_t1 value = 0 }
+		set_local_variable = { name = mnt_gov_try_t2 value = 0 }
+		set_local_variable = { name = mnt_gov_try_nav value = 0 }
+		set_local_variable = { name = mnt_gov_try_t3 value = 0 }
+
+		# T1 (S=30): only from fresh/bailiff
+		if = {
+			limit = {
+				local_var:mnt_gov_can_t1 = 1
+				local_var:mnt_gov_cur_tier = 0
+				proximity < 22
+				local_var:mnt_gov_bal >= { value = local_var:mnt_gov_cost_t1 multiply = 1.25 }
+			}
+			set_local_variable = { name = mnt_gov_try_t1 value = 1 }
+			set_local_variable = { name = mnt_gov_dc_t1 value = local_var:mnt_gov_cost_t1 }
+		}
+
+		# T2 (S=50): from fresh/bailiff or upgrading T1
+		if = {
+			limit = {
+				local_var:mnt_gov_can_t2 = 1
+				local_var:mnt_gov_cur_tier <= 1
+				proximity < 42
+			}
+			set_local_variable = {
+				name = mnt_gov_dc_t2
+				value = { value = local_var:mnt_gov_cost_t2 subtract = local_var:mnt_gov_cur_cost min = 1 }
+			}
+			if = {
+				limit = { local_var:mnt_gov_bal >= { value = local_var:mnt_gov_dc_t2 multiply = 1.25 } }
+				set_local_variable = { name = mnt_gov_try_t2 value = 1 }
+			}
+		}
+
+		# Naval (S=55): detached non-overseas port, from fresh/bailiff/T1 (let T2 upgrade directly to T3)
+		if = {
+			limit = {
+				local_var:mnt_gov_can_nav = 1
+				local_var:mnt_gov_cur_tier <= 1
+				is_port = yes
+				is_overseas_for_owner = no
+				NOT = { is_connected_to_through_realm = scope:mnt_gov_country.capital }
+				proximity < 47
+			}
+			set_local_variable = {
+				name = mnt_gov_dc_nav
+				value = { value = local_var:mnt_gov_cost_nav subtract = local_var:mnt_gov_cur_cost min = 1 }
+			}
+			if = {
+				limit = { local_var:mnt_gov_bal >= { value = local_var:mnt_gov_dc_nav multiply = 1.25 } }
+				set_local_variable = { name = mnt_gov_try_nav value = 1 }
+			}
+		}
+
+		# T3 (S=70): city or megalopolis only, from any lower tier
+		if = {
+			limit = {
+				local_var:mnt_gov_can_t3 = 1
+				OR = {
+					location_rank ?= location_rank:city
+					location_rank ?= location_rank:megalopolis
+				}
+				proximity < 62
+			}
+			set_local_variable = {
+				name = mnt_gov_dc_t3
+				value = { value = local_var:mnt_gov_cost_t3 subtract = local_var:mnt_gov_cur_cost min = 1 }
+			}
+			if = {
+				limit = { local_var:mnt_gov_bal >= { value = local_var:mnt_gov_dc_t3 multiply = 1.25 } }
+				set_local_variable = { name = mnt_gov_try_t3 value = 1 }
+			}
+		}
+
+		if = {
+			limit = {
+				OR = {
+					local_var:mnt_gov_try_t1 = 1
+					local_var:mnt_gov_try_t2 = 1
+					local_var:mnt_gov_try_nav = 1
+					local_var:mnt_gov_try_t3 = 1
+				}
+			}
+			# Single-pass transport-kernel integration over owned locations in the candidate's area.
+			# Port candidates use maritime sea-lane decay (0.16*dist, min 10) to other ports across all tiers.
+			set_local_variable = { name = mnt_gov_cand_is_port value = 0 }
+			if = { limit = { is_port = yes } set_local_variable = { name = mnt_gov_cand_is_port value = 1 } }
+			set_local_variable = { name = mnt_gov_lift_t1 value = 0 }
+			set_local_variable = { name = mnt_gov_lift_t2 value = 0 }
+			set_local_variable = { name = mnt_gov_lift_nav value = 0 }
+			set_local_variable = { name = mnt_gov_lift_t3 value = 0 }
+			province = { save_temporary_scope_as = mnt_gov_cand_prov }
+
+			area = {
+				every_location_in_area = {
+					limit = {
+						owner ?= scope:mnt_gov_country
+						location_potential_tax_base > 0
+					}
+					set_local_variable = { name = mnt_gov_w value = location_potential_tax_base }
+					set_local_variable = { name = mnt_gov_p value = proximity }
+
+					if = {
+						limit = { this = scope:mnt_gov_cand }
+						set_local_variable = { name = mnt_gov_d value = 0 }
+					}
+					else = {
+						set_local_variable = { name = mnt_gov_dist value = "distance_to(scope:mnt_gov_cand)" }
+						if = {
+							limit = {
+								local_var:mnt_gov_cand_is_port = 1
+								is_port = yes
+							}
+							set_local_variable = {
+								name = mnt_gov_d
+								value = { value = local_var:mnt_gov_dist multiply = 0.16 min = 10 }
+							}
+						}
+						else_if = {
+							limit = {
+								OR = {
+									has_road_to_capital = yes
+									province ?= scope:mnt_gov_cand_prov
+								}
+							}
+							set_local_variable = {
+								name = mnt_gov_d
+								value = { value = local_var:mnt_gov_dist multiply = 0.30 min = 16 }
+							}
+						}
+						else = {
+							set_local_variable = {
+								name = mnt_gov_d
+								value = { value = local_var:mnt_gov_dist multiply = 0.48 min = 32 }
+							}
+						}
+					}
+
+					if = {
+						limit = { local_var:mnt_gov_try_t1 = 1 }
+						set_local_variable = {
+							name = mnt_gov_dp
+							value = { value = 30 subtract = local_var:mnt_gov_d subtract = local_var:mnt_gov_p }
+						}
+						if = {
+							limit = { local_var:mnt_gov_dp > 0 }
+							change_local_variable = {
+								name = mnt_gov_lift_t1
+								add = { value = local_var:mnt_gov_w multiply = local_var:mnt_gov_dp }
+							}
+						}
+					}
+					if = {
+						limit = { local_var:mnt_gov_try_t2 = 1 }
+						set_local_variable = {
+							name = mnt_gov_dp
+							value = { value = 50 subtract = local_var:mnt_gov_d subtract = local_var:mnt_gov_p }
+						}
+						if = {
+							limit = { local_var:mnt_gov_dp > 0 }
+							change_local_variable = {
+								name = mnt_gov_lift_t2
+								add = { value = local_var:mnt_gov_w multiply = local_var:mnt_gov_dp }
+							}
+						}
+					}
+					if = {
+						limit = { local_var:mnt_gov_try_nav = 1 }
+						set_local_variable = {
+							name = mnt_gov_dp
+							value = { value = 55 subtract = local_var:mnt_gov_d subtract = local_var:mnt_gov_p }
+						}
+						if = {
+							limit = { local_var:mnt_gov_dp > 0 }
+							change_local_variable = {
+								name = mnt_gov_lift_nav
+								add = { value = local_var:mnt_gov_w multiply = local_var:mnt_gov_dp }
+							}
+						}
+					}
+					if = {
+						limit = { local_var:mnt_gov_try_t3 = 1 }
+						set_local_variable = {
+							name = mnt_gov_dp
+							value = { value = 70 subtract = local_var:mnt_gov_d subtract = local_var:mnt_gov_p }
+						}
+						if = {
+							limit = { local_var:mnt_gov_dp > 0 }
+							change_local_variable = {
+								name = mnt_gov_lift_t3
+								add = { value = local_var:mnt_gov_w multiply = local_var:mnt_gov_dp }
+							}
+						}
+					}
+				}
+			}
+
+			# Convert weighted proximity lift into monthly Crown net profit (tau_eff = 0.28 -> multiply by 0.0028)
+			# minus incremental monthly cost and 20-year amortized upfront build cost, updating the country argmax.
+			if = {
+				limit = { local_var:mnt_gov_try_t1 = 1 }
+				set_local_variable = {
+					name = mnt_gov_roi
+					value = {
+						value = local_var:mnt_gov_lift_t1
+						multiply = 0.0028
+						subtract = local_var:mnt_gov_dc_t1
+						subtract = local_var:mnt_gov_amort_t1
+					}
+				}
+				if = {
+					limit = { local_var:mnt_gov_roi > local_var:mnt_gov_best_roi }
+					set_local_variable = { name = mnt_gov_best_roi value = local_var:mnt_gov_roi }
+					set_local_variable = { name = mnt_gov_best_tier value = 1 }
+					save_temporary_scope_as = mnt_gov_best_loc
+				}
+			}
+			if = {
+				limit = { local_var:mnt_gov_try_t2 = 1 }
+				set_local_variable = {
+					name = mnt_gov_roi
+					value = {
+						value = local_var:mnt_gov_lift_t2
+						multiply = 0.0028
+						subtract = local_var:mnt_gov_dc_t2
+						subtract = local_var:mnt_gov_amort_t2
+					}
+				}
+				if = {
+					limit = { local_var:mnt_gov_roi > local_var:mnt_gov_best_roi }
+					set_local_variable = { name = mnt_gov_best_roi value = local_var:mnt_gov_roi }
+					set_local_variable = { name = mnt_gov_best_tier value = 2 }
+					save_temporary_scope_as = mnt_gov_best_loc
+				}
+			}
+			if = {
+				limit = { local_var:mnt_gov_try_nav = 1 }
+				set_local_variable = {
+					name = mnt_gov_roi
+					value = {
+						value = local_var:mnt_gov_lift_nav
+						multiply = 0.0028
+						subtract = local_var:mnt_gov_dc_nav
+						subtract = local_var:mnt_gov_amort_nav
+					}
+				}
+				if = {
+					limit = { local_var:mnt_gov_roi > local_var:mnt_gov_best_roi }
+					set_local_variable = { name = mnt_gov_best_roi value = local_var:mnt_gov_roi }
+					set_local_variable = { name = mnt_gov_best_tier value = 3 }
+					save_temporary_scope_as = mnt_gov_best_loc
+				}
+			}
+			if = {
+				limit = { local_var:mnt_gov_try_t3 = 1 }
+				set_local_variable = {
+					name = mnt_gov_roi
+					value = {
+						value = local_var:mnt_gov_lift_t3
+						multiply = 0.0028
+						subtract = local_var:mnt_gov_dc_t3
+						subtract = local_var:mnt_gov_amort_t3
+					}
+				}
+				if = {
+					limit = { local_var:mnt_gov_roi > local_var:mnt_gov_best_roi }
+					set_local_variable = { name = mnt_gov_best_roi value = local_var:mnt_gov_roi }
+					set_local_variable = { name = mnt_gov_best_tier value = 4 }
+					save_temporary_scope_as = mnt_gov_best_loc
+				}
+			}
+		}
+	}
+}
+
+mnt_governor_ai_start_best = {
+	# Country scope. Authorizes and constructs the single highest-NetROI (location, tier) pair.
+	set_variable = { name = mnt_gov_ai_authorizing value = yes }
+	scope:mnt_gov_best_loc = {
+		if = {
+			limit = {
+				local_var:mnt_gov_best_tier = 1
+				can_build_building = building_type:local_governor
+			}
+			construct_building = {
+				building_type = building_type:local_governor
+				owner = scope:mnt_gov_country
+				payer = scope:mnt_gov_country
+			}
+			set_local_variable = { name = mnt_gov_acted value = 1 }
+		}
+		else_if = {
+			limit = {
+				local_var:mnt_gov_best_tier = 2
+				can_build_building = building_type:mnt_local_governor_t2
+			}
+			construct_building = {
+				building_type = building_type:mnt_local_governor_t2
+				owner = scope:mnt_gov_country
+				payer = scope:mnt_gov_country
+			}
+			set_local_variable = { name = mnt_gov_acted value = 1 }
+		}
+		else_if = {
+			limit = {
+				local_var:mnt_gov_best_tier = 3
+				can_build_building = building_type:naval_governor
+			}
+			construct_building = {
+				building_type = building_type:naval_governor
+				owner = scope:mnt_gov_country
+				payer = scope:mnt_gov_country
+			}
+			set_local_variable = { name = mnt_gov_acted value = 1 }
+		}
+		else_if = {
+			limit = {
+				local_var:mnt_gov_best_tier = 4
+				can_build_building = building_type:mnt_local_governor_t3
+			}
+			construct_building = {
+				building_type = building_type:mnt_local_governor_t3
+				owner = scope:mnt_gov_country
+				payer = scope:mnt_gov_country
+			}
+			set_local_variable = { name = mnt_gov_acted value = 1 }
+		}
+		if = {
+			limit = {
+				local_var:mnt_gov_acted = 1
+				has_global_variable = mnt_gov_ai_debug_log
+			}
+			debug_log = "MNT-GovAI [GetCurrentYear] BUILD country=[THIS.GetLocation.GetOwner.GetTag] loc=[THIS.GetLocation.GetNameWithNoTooltip] tier=[SCOPE.GetLocalVariable('mnt_gov_best_tier').GetValue|0] net_roi=[SCOPE.GetLocalVariable('mnt_gov_best_roi').GetValue|1]"
+		}
+	}
+	remove_variable = mnt_gov_ai_authorizing
+}
+
+mnt_governor_ai_maybe_downsize = {
+	# Country scope. When a peaceful AI is bleeding cash/debt, evaluates every completed governor's non-overshadowed
+	# area retention value minus full monthly cost and dismantles the single worst negative-ROI governor.
+	set_local_variable = { name = mnt_gov_worst_net value = -3.0 }
+	set_local_variable = { name = mnt_gov_found_worst value = 0 }
+
+	every_owned_non_rural_location = {
+		limit = {
+			exists = province
+			exists = area
+			OR = {
+				has_building_with_at_least_one_level = local_governor
+				has_building_with_at_least_one_level = mnt_local_governor_t2
+				has_building_with_at_least_one_level = naval_governor
+				has_building_with_at_least_one_level = mnt_local_governor_t3
+			}
+		}
+		save_temporary_scope_as = mnt_gov_cand
+		province = { save_temporary_scope_as = mnt_gov_cand_prov }
+		set_local_variable = { name = mnt_gov_cand_is_port value = 0 }
+		if = { limit = { is_port = yes } set_local_variable = { name = mnt_gov_cand_is_port value = 1 } }
+
+		if = {
+			limit = { has_building_with_at_least_one_level = mnt_local_governor_t3 }
+			set_local_variable = { name = mnt_gov_rm_s value = 70 }
+			set_local_variable = { name = mnt_gov_rm_cost value = local_var:mnt_gov_cost_t3 }
+		}
+		else_if = {
+			limit = { has_building_with_at_least_one_level = naval_governor }
+			set_local_variable = { name = mnt_gov_rm_s value = 55 }
+			set_local_variable = { name = mnt_gov_rm_cost value = local_var:mnt_gov_cost_nav }
+		}
+		else_if = {
+			limit = { has_building_with_at_least_one_level = mnt_local_governor_t2 }
+			set_local_variable = { name = mnt_gov_rm_s value = 50 }
+			set_local_variable = { name = mnt_gov_rm_cost value = local_var:mnt_gov_cost_t2 }
+		}
+		else = {
+			set_local_variable = { name = mnt_gov_rm_s value = 30 }
+			set_local_variable = { name = mnt_gov_rm_cost value = local_var:mnt_gov_cost_t1 }
+		}
+
+		set_local_variable = { name = mnt_gov_gross_lift value = 0 }
+		area = {
+			every_location_in_area = {
+				limit = {
+					owner ?= scope:mnt_gov_country
+					is_capital = no
+					location_potential_tax_base > 0
+				}
+				if = {
+					limit = { this = scope:mnt_gov_cand }
+					set_local_variable = { name = mnt_gov_d value = 0 }
+				}
+				else = {
+					set_local_variable = { name = mnt_gov_dist value = "distance_to(scope:mnt_gov_cand)" }
+					if = {
+						limit = {
+							local_var:mnt_gov_cand_is_port = 1
+							is_port = yes
+						}
+						set_local_variable = { name = mnt_gov_d value = { value = local_var:mnt_gov_dist multiply = 0.16 min = 10 } }
+					}
+					else_if = {
+						limit = {
+							OR = {
+								has_road_to_capital = yes
+								province ?= scope:mnt_gov_cand_prov
+							}
+						}
+						set_local_variable = { name = mnt_gov_d value = { value = local_var:mnt_gov_dist multiply = 0.30 min = 16 } }
+					}
+					else = {
+						set_local_variable = { name = mnt_gov_d value = { value = local_var:mnt_gov_dist multiply = 0.48 min = 32 } }
+					}
+				}
+				set_local_variable = {
+					name = mnt_gov_reach
+					value = { value = local_var:mnt_gov_rm_s subtract = local_var:mnt_gov_d }
+				}
+				# Exclude locations strictly dominated by a stronger proximity source (e.g. capital or higher-tier governor).
+				if = {
+					limit = {
+						local_var:mnt_gov_reach > 0
+						proximity <= { value = local_var:mnt_gov_reach add = 5 }
+					}
+					change_local_variable = {
+						name = mnt_gov_gross_lift
+						add = { value = location_potential_tax_base multiply = local_var:mnt_gov_reach }
+					}
+				}
+			}
+		}
+
+		set_local_variable = {
+			name = mnt_gov_net
+			value = { value = local_var:mnt_gov_gross_lift multiply = 0.0028 subtract = local_var:mnt_gov_rm_cost }
+		}
+		if = {
+			limit = { local_var:mnt_gov_net < local_var:mnt_gov_worst_net }
+			set_local_variable = { name = mnt_gov_worst_net value = local_var:mnt_gov_net }
+			set_local_variable = { name = mnt_gov_found_worst value = 1 }
+			save_temporary_scope_as = mnt_gov_worst_loc
+		}
+	}
+
+	if = {
+		limit = {
+			local_var:mnt_gov_found_worst = 1
+			exists = scope:mnt_gov_worst_loc
+		}
+		scope:mnt_gov_worst_loc = {
+			random_buildings_in_location = {
+				limit = {
+					building_level >= 1
+					OR = {
+						building_type = building_type:local_governor
+						building_type = building_type:mnt_local_governor_t2
+						building_type = building_type:naval_governor
+						building_type = building_type:mnt_local_governor_t3
+					}
+				}
+				save_temporary_scope_as = mnt_gov_rm_bldg
+			}
+			if = {
+				limit = { exists = scope:mnt_gov_rm_bldg }
+				destroy_building = scope:mnt_gov_rm_bldg
+				set_local_variable = { name = mnt_gov_acted value = 1 }
+				if = {
+					limit = { has_global_variable = mnt_gov_ai_debug_log }
+					debug_log = "MNT-GovAI [GetCurrentYear] DOWNSIZE country=[THIS.GetLocation.GetOwner.GetTag] loc=[THIS.GetLocation.GetNameWithNoTooltip] net_val=[SCOPE.GetLocalVariable('mnt_gov_worst_net').GetValue|1]"
+				}
+			}
+		}
+	}
+}
