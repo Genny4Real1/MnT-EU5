@@ -67,6 +67,12 @@ mnt_wealth_estate_building_plan_years = 5
 mnt_wealth_estate_building_no_plan_min_years = 3
 # An estate that finds no building to plan waits a random number of years before it looks again. Longest wait.
 mnt_wealth_estate_building_no_plan_max_years = 7
+# Maximum active civil constructions allowed in a location before estates pause planning/starting new buildings there.
+# Prevents 100+ deep dead queues from piling up in congested cities and cuts late-game planner CPU work.
+mnt_wealth_estate_max_location_construction_queue = 10
+# Days a location skips estate building planning once its construction queue reaches the cap above.
+# Kept strictly below 2 full years (700 < 730) so it expires cleanly before the T+2 yearly dispatch day.
+mnt_wealth_estate_queue_full_cooldown_days = 700
 
 # Building plan weights. When an estate picks a building to plan, each candidate's weight sets how likely the estate
 # is to choose it. A multiple of 1 leaves the weight unchanged.

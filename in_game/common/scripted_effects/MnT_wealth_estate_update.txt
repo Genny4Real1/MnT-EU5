@@ -204,30 +204,49 @@ mnt_wealth_cache_estates = {
 	set_local_variable = { name = mnt_wealth_cached_monthly_investment value = 0 }
 	save_temporary_scope_as = mnt_wealth_cached_monthly_investment_location
 	save_temporary_scope_as = mnt_wealth_planning_location
-	set_local_variable = { name = mnt_wealth_planning_has_market value = 0 }
-	if = {
-		limit = { exists = market }
-		set_local_variable = { name = mnt_wealth_planning_has_market value = 1 }
-		market = { save_temporary_scope_as = mnt_wealth_planning_market }
-	}
 	set_local_variable = { name = mnt_wealth_cache_is_logging value = 0 }
 	if = { limit = { has_global_variable = is_logging_yearly_wealth_information } set_local_variable = { name = mnt_wealth_cache_is_logging value = 1 } }
 	set_local_variable = { name = mnt_wealth_cache_has_wealth_map value = 0 }
 	if = { limit = { has_variable_map = mnt_wealth_estate_wealth } set_local_variable = { name = mnt_wealth_cache_has_wealth_map value = 1 } }
 	set_local_variable = { name = mnt_wealth_cache_has_inv_map value = 0 }
 	if = { limit = { has_variable_map = mnt_wealth_invested_wealth } set_local_variable = { name = mnt_wealth_cache_has_inv_map value = 1 } }
-	set_local_variable = { name = mnt_wealth_cache_has_wait_map value = 0 }
-	if = { limit = { has_variable_map = mnt_wealth_building_plan_wait } set_local_variable = { name = mnt_wealth_cache_has_wait_map value = 1 } }
-	set_local_variable = { name = mnt_wealth_cache_has_plan_map value = 0 }
-	if = { limit = { has_variable_map = mnt_wealth_planned_building } set_local_variable = { name = mnt_wealth_cache_has_plan_map value = 1 } }
-	# All estates here share one industry count, one free worker count and one list of the buildings with free levels.
-	# Clear them here, so the first estate counts them again for this cache and the later estates reuse its counts.
-	remove_local_variable = mnt_wealth_plan_industries_counted
-	remove_local_variable = mnt_wealth_plan_free_peasants
-	clear_local_variable_map = mnt_wealth_plan_free_level_checked_buildings
-	# Building allow triggers read scope:actor. A can_build_building check from script does not set it, so save the
-	# owner as the actor.
-	owner = { save_temporary_scope_as = actor }
+	# Hoist construction-queue cap & cooldown check once per location. When a location hits the queue cap, skip all
+	# estate building planning setup and evaluation here for mnt_wealth_estate_queue_full_cooldown_days.
+	remove_local_variable = mnt_wealth_plan_queue_blocked
+	if = {
+		limit = { has_variable = mnt_wealth_plan_queue_full_cooldown }
+		set_local_variable = { name = mnt_wealth_plan_queue_blocked value = yes }
+	}
+	else_if = {
+		limit = { num_civil_constructions >= mnt_wealth_estate_max_location_construction_queue }
+		set_variable = {
+			name = mnt_wealth_plan_queue_full_cooldown
+			value = yes
+			days = mnt_wealth_estate_queue_full_cooldown_days
+		}
+		set_local_variable = { name = mnt_wealth_plan_queue_blocked value = yes }
+	}
+	if = {
+		limit = { NOT = { has_local_variable = mnt_wealth_plan_queue_blocked } }
+		set_local_variable = { name = mnt_wealth_planning_has_market value = 0 }
+		if = {
+			limit = { exists = market }
+			set_local_variable = { name = mnt_wealth_planning_has_market value = 1 }
+			market = { save_temporary_scope_as = mnt_wealth_planning_market }
+		}
+		set_local_variable = { name = mnt_wealth_cache_has_wait_map value = 0 }
+		if = { limit = { has_variable_map = mnt_wealth_building_plan_wait } set_local_variable = { name = mnt_wealth_cache_has_wait_map value = 1 } }
+		set_local_variable = { name = mnt_wealth_cache_has_plan_map value = 0 }
+		if = { limit = { has_variable_map = mnt_wealth_planned_building } set_local_variable = { name = mnt_wealth_cache_has_plan_map value = 1 } }
+		# All estates here share one industry count, one free worker count and one list of the buildings with free levels.
+		# Clear them here, so the first estate counts them again for this cache and the later estates reuse its counts.
+		remove_local_variable = mnt_wealth_plan_industries_counted
+		remove_local_variable = mnt_wealth_plan_free_peasants
+		clear_local_variable_map = mnt_wealth_plan_free_level_checked_buildings
+		# Building allow triggers read scope:actor. A can_build_building check from script does not set it, so save the
+		# owner as the actor.
+		owner = { save_temporary_scope_as = actor }
+	}
 	# Inlined every_key_in_variable_map & estate name dispatch (avoids wrapper dispatches on every estate).
 	every_key_in_variable_map = {
 		variable = mnt_wealth_cached_local_relative_estate_power
@@ -252,6 +271,7 @@ mnt_wealth_cache_estates = {
 		change_variable = { name = mnt_wealth_pool add = local_var:mnt_wealth_drift_running_total }
 	}
 	if = { limit = { local_var:mnt_wealth_cache_is_logging = 1 } mnt_wealth_log_count = { NAME = drift_net VALUE = local_var:mnt_wealth_drift_running_total } }
+	remove_local_variable = mnt_wealth_plan_queue_blocked
 }
 
 mnt_wealth_cache_estate = {
@@ -348,7 +368,10 @@ mnt_wealth_cache_estate_level_and_plan = {
 	# Call: mnt_wealth_cache_estate_level_and_plan = { ESTATE = nobles|clergy|burghers|peasants|... }
 	mnt_wealth_cache_apply_estate_investment_level = { ESTATE = $ESTATE$ }
 	# After the level, so the plan sees this year's building cap and reserve.
-	mnt_wealth_plan_estate_building = { ESTATE = $ESTATE$ }
+	if = {
+		limit = { NOT = { has_local_variable = mnt_wealth_plan_queue_blocked } }
+		mnt_wealth_plan_estate_building = { ESTATE = $ESTATE$ }
+	}
 	# Fuse rate caching here while $ESTATE$ is already resolved, and accumulate monthly investment.
 	mnt_wealth_cache_estate_investment_rate_by_name = { ESTATE = $ESTATE$ }
 	if = {
@@ -607,6 +630,7 @@ mnt_wealth_plan_estate_building = {
 					local_var:mnt_wealth_plan_source > 0
 					local_var:mnt_wealth_plan_starts < local_var:mnt_wealth_plan_start_limit
 					local_var:mnt_wealth_plan_current_budget >= local_var:mnt_wealth_planned_building_required_budget
+					num_civil_constructions < mnt_wealth_estate_max_location_construction_queue
 					OR = {
 						scope:mnt_wealth_building_candidate = { NOT = { has_tag = mnt_wealth_income_gated_estate_building } }
 						mnt_wealth_get_estate_monthly_net_income >= mnt_wealth_estate_building_minimum_monthly_net_income
@@ -635,12 +659,26 @@ mnt_wealth_plan_estate_building = {
 					remove_from_variable_map = { name = mnt_wealth_planned_building key = local_var:mnt_wealth_estate_key }
 					if = { limit = { NOT = { has_variable_map = mnt_wealth_planned_building } } set_local_variable = { name = mnt_wealth_cache_has_plan_map value = 0 } }
 				}
-				# The next plan shows at once. It starts in this loop if the budget and the limit allow it.
-				set_local_variable = { name = mnt_wealth_plan_source value = 0 }
-				mnt_wealth_plan_pick_estate_building = { ESTATE = $ESTATE$ }
+				# Stop planning once the location reaches the queue cap and put it on cooldown so the remaining estates
+				# in this cache (and the next few yearly caches) skip planning completely.
 				if = {
-					limit = { local_var:mnt_wealth_plan_source = 1 }
-					mnt_wealth_plan_price_estate_building = yes
+					limit = { num_civil_constructions >= mnt_wealth_estate_max_location_construction_queue }
+					set_variable = {
+						name = mnt_wealth_plan_queue_full_cooldown
+						value = yes
+						days = mnt_wealth_estate_queue_full_cooldown_days
+					}
+					set_local_variable = { name = mnt_wealth_plan_queue_blocked value = yes }
+					set_local_variable = { name = mnt_wealth_plan_source value = 0 }
+				}
+				else = {
+					# The next plan shows at once. It starts in this loop if the budget and the limit allow it.
+					set_local_variable = { name = mnt_wealth_plan_source value = 0 }
+					mnt_wealth_plan_pick_estate_building = { ESTATE = $ESTATE$ }
+					if = {
+						limit = { local_var:mnt_wealth_plan_source = 1 }
+						mnt_wealth_plan_price_estate_building = yes
+					}
 				}
 			}
 		}

@@ -113,6 +113,7 @@ mnt_wealth_zero_location = {
 	if = { limit = { has_variable = mnt_wealth_transfer_survey_pending } remove_variable = mnt_wealth_transfer_survey_pending }
 	if = { limit = { has_variable_list = mnt_wealth_plan_rgo_building_candidates } clear_variable_list = mnt_wealth_plan_rgo_building_candidates }
 	if = { limit = { has_variable = mnt_wealth_plan_rgo_cache_fresh } remove_variable = mnt_wealth_plan_rgo_cache_fresh }
+	if = { limit = { has_variable = mnt_wealth_plan_queue_full_cooldown } remove_variable = mnt_wealth_plan_queue_full_cooldown }
 	mnt_wealth_remove_sized_modifier = { MODIFIER = mnt_wealth_wage_burden }
 	mnt_wealth_remove_sized_modifier = { MODIFIER = mnt_pop_cap_laborer_jobs_not_offered }
 	mnt_wealth_remove_sized_modifier = { MODIFIER = mnt_pop_cap_burgher_jobs_not_offered }

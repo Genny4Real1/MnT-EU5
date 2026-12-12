@@ -44,6 +44,14 @@ NAI = {
 	AI_MAX_GOLD_UTILITY_TAX_BASE_MONTHS = 120 #M&T from 12, AI compares building costs to 10 years of tax base instead of 1, so it stops rejecting mines as too expensive
 	AI_PROFITABILITY_THRESHOLD_FOR_MISSING_GOODS_UTIL = 1.05 #M&T from 1.2, AI builds to supply missing inputs at 5% profit instead of 20%
 	AI_BUILDING_PROFIT_THRESHOLD = 0.15 #M&T from 0.25, AI builds lower volume buildings such as the provisions market
+	# Curb late-game Crown AI repeat-building queue spam (100+ queued mills in one city) so active queues stay healthy
+	# and monthly AI construction evaluation stays fast.
+	AI_CONSTRUCTION_QUEUE_SIZE_BUILDING_PRICE_REFERENCE = 180 #M&T from 60, scale surplus-driven queue expansion without throttling mid-game powers
+	AI_CONSTRUCTION_QUEUE_PARALLEL_BUILD_MAX = 12 #M&T from 30, bound monthly construction bursts in giant late-game empires
+	AI_CONSTRUCTION_QUEUE_PARALLEL_CHECK_MAX = 30 #M&T from 60, halve monthly construction queue evaluation spikes
+	AI_CONSTRUCTION_QUEUE_REPEAT_MULT = 0.65 #M&T from 0.9, steeper decay on queuing repeat levels so AI spreads builds across cities
+	AI_ALLOWED_PARALLEL_SAME_TYPE_CONSTRUCTION_RATIO = 0.01 #M&T from 0.02, halve duplicate same-type parallel builds across large empires
+	AI_ALLOWED_PARALLEL_TOTAL_CONSTRUCTION_RATIO = 0.03 #M&T from 0.05, bound monthly construction starts per empire
 	AI_PERFORMANCE_TRADE_PROFIT_PER_WEIGHT_CUTOFF = 0.125 #MNT 0.25, halved to match halve dprices If expected profit from a trade route is less than this amount per merchant capacity used we skip it
 	AI_UNINTEGRATED_LAND_EXPANSION_PENALTY = 1 # e.g. 50% unintegrated land with value 2 = -100% chance to expand
 	AI_UNINTEGRATED_LAND_EXPANSION_PENALTY_MINIMUM = 6 # Needs at least 5 unintegrated locations to apply AI_UNINTEGRATED_LAND_EXPANSION_PENALTY

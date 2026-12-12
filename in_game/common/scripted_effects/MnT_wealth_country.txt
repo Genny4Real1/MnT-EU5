@@ -84,6 +84,7 @@ mnt_wealth_handle_location_owner_change = {
 	if = { limit = { has_global_variable = is_logging_yearly_wealth_information } mnt_wealth_log_count = { NAME = owner_changes VALUE = 1 } }
 	if = { limit = { has_variable_list = mnt_wealth_plan_rgo_building_candidates } clear_variable_list = mnt_wealth_plan_rgo_building_candidates }
 	if = { limit = { has_variable = mnt_wealth_plan_rgo_cache_fresh } remove_variable = mnt_wealth_plan_rgo_cache_fresh }
+	if = { limit = { has_variable = mnt_wealth_plan_queue_full_cooldown } remove_variable = mnt_wealth_plan_queue_full_cooldown }
 	mnt_wealth_transfer_location_between_owners = yes
 
 	if = {
