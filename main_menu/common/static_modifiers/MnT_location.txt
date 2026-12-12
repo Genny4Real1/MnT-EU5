@@ -98,6 +98,7 @@ REPLACE:proximity_to_capital = {
 		category = location
 	}
 	local_max_control = 0.60  #M&T from 0.75
+	local_distance_from_capital_speed_propagation = -1.00 #M&T land-only concave tail: net = bin + 1.00*(1 - prox/100)
 }
 
 # Scales depending on how much over capacity
@@ -157,7 +158,7 @@ REPLACE:development = {
 		category = location
 	}
 	local_population_capacity_modifier = 0.025
-	local_distance_from_capital_speed_propagation = 0.004
+	local_distance_from_capital_speed_propagation = 0.0030 #M&T from 0.004: keep 1500-1700 mean balanced under K=1.00 concave tail
 	local_supply_limit_modifier = 0.03 #M&T from 0.02: scale logistics with development for larger standing armies
 	blockade_force_required = 0.01
 	local_migration_attraction = 0.0025

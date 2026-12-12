@@ -261,13 +261,13 @@ mnt_governor_ai_accum_location = {
 				}
 				set_local_variable = {
 					name = mnt_gov_d
-					value = { value = local_var:mnt_gov_dist multiply = 0.30 min = 16 }
+					value = { value = local_var:mnt_gov_dist multiply = 0.25 min = 14 }
 				}
 			}
 			else = {
 				set_local_variable = {
 					name = mnt_gov_d
-					value = { value = local_var:mnt_gov_dist multiply = 0.48 min = 32 }
+					value = { value = local_var:mnt_gov_dist multiply = 0.36 min = 22 }
 				}
 			}
 		}
@@ -656,10 +656,10 @@ mnt_governor_ai_accum_downsize_location = {
 						province ?= scope:mnt_gov_cand_prov
 					}
 				}
-				set_local_variable = { name = mnt_gov_d value = { value = local_var:mnt_gov_dist multiply = 0.30 min = 16 } }
+				set_local_variable = { name = mnt_gov_d value = { value = local_var:mnt_gov_dist multiply = 0.25 min = 14 } }
 			}
 			else = {
-				set_local_variable = { name = mnt_gov_d value = { value = local_var:mnt_gov_dist multiply = 0.48 min = 32 } }
+				set_local_variable = { name = mnt_gov_d value = { value = local_var:mnt_gov_dist multiply = 0.36 min = 22 } }
 			}
 		}
 		set_local_variable = {
@@ -670,7 +670,7 @@ mnt_governor_ai_accum_downsize_location = {
 		if = {
 			limit = {
 				local_var:mnt_gov_reach > 0
-				proximity <= { value = local_var:mnt_gov_reach add = 5 }
+				proximity <= { value = local_var:mnt_gov_reach add = 12 }
 			}
 			change_local_variable = {
 				name = mnt_gov_gross_lift

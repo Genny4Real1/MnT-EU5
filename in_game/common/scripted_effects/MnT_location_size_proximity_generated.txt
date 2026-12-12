@@ -1,6 +1,6 @@
 ﻿# Auto-generated permanent 10-decile location-size proximity modifiers (runs once at game start / save load).
 mnt_apply_location_size_proximity_bins = {
-	# --- Bin 1: Micro-Territory (+0.00) ---
+	# --- Bin 1: Micro-Territory (+1.00) ---
 	location:amiq = { add_location_modifier = { modifier = mnt_loc_size_prox_bin_1 days = -1 } }
 	location:goslar = { add_location_modifier = { modifier = mnt_loc_size_prox_bin_1 days = -1 } }
 	location:jersey = { add_location_modifier = { modifier = mnt_loc_size_prox_bin_1 days = -1 } }
@@ -2094,7 +2094,7 @@ mnt_apply_location_size_proximity_bins = {
 	location:mili_atoll = { add_location_modifier = { modifier = mnt_loc_size_prox_bin_1 days = -1 } }
 	location:moutiers = { add_location_modifier = { modifier = mnt_loc_size_prox_bin_1 days = -1 } }
 	location:valpei = { add_location_modifier = { modifier = mnt_loc_size_prox_bin_1 days = -1 } }
-	# --- Bin 2: Very Compact Territory (-0.04) ---
+	# --- Bin 2: Very Compact Territory (+0.96) ---
 	location:eggenfelden = { add_location_modifier = { modifier = mnt_loc_size_prox_bin_2 days = -1 } }
 	location:gucheng_jingzhou = { add_location_modifier = { modifier = mnt_loc_size_prox_bin_2 days = -1 } }
 	location:chalon_sur_saone = { add_location_modifier = { modifier = mnt_loc_size_prox_bin_2 days = -1 } }
@@ -4188,7 +4188,7 @@ mnt_apply_location_size_proximity_bins = {
 	location:anlu = { add_location_modifier = { modifier = mnt_loc_size_prox_bin_2 days = -1 } }
 	location:munster = { add_location_modifier = { modifier = mnt_loc_size_prox_bin_2 days = -1 } }
 	location:orgelet = { add_location_modifier = { modifier = mnt_loc_size_prox_bin_2 days = -1 } }
-	# --- Bin 3: Compact Territory (-0.08) ---
+	# --- Bin 3: Compact Territory (+0.92) ---
 	location:kitahei = { add_location_modifier = { modifier = mnt_loc_size_prox_bin_3 days = -1 } }
 	location:santiago_compostela = { add_location_modifier = { modifier = mnt_loc_size_prox_bin_3 days = -1 } }
 	location:churkampa = { add_location_modifier = { modifier = mnt_loc_size_prox_bin_3 days = -1 } }
@@ -6282,7 +6282,7 @@ mnt_apply_location_size_proximity_bins = {
 	location:daye = { add_location_modifier = { modifier = mnt_loc_size_prox_bin_3 days = -1 } }
 	location:tongren = { add_location_modifier = { modifier = mnt_loc_size_prox_bin_3 days = -1 } }
 	location:kamyenyets = { add_location_modifier = { modifier = mnt_loc_size_prox_bin_3 days = -1 } }
-	# --- Bin 4: Small Territory (-0.12) ---
+	# --- Bin 4: Small Territory (+0.88) ---
 	location:shanxian = { add_location_modifier = { modifier = mnt_loc_size_prox_bin_4 days = -1 } }
 	location:kikonteku = { add_location_modifier = { modifier = mnt_loc_size_prox_bin_4 days = -1 } }
 	location:izboishchi = { add_location_modifier = { modifier = mnt_loc_size_prox_bin_4 days = -1 } }
@@ -8376,7 +8376,7 @@ mnt_apply_location_size_proximity_bins = {
 	location:adlur = { add_location_modifier = { modifier = mnt_loc_size_prox_bin_4 days = -1 } }
 	location:sagu = { add_location_modifier = { modifier = mnt_loc_size_prox_bin_4 days = -1 } }
 	location:gaspe = { add_location_modifier = { modifier = mnt_loc_size_prox_bin_4 days = -1 } }
-	# --- Bin 5: Moderate Territory (-0.17) ---
+	# --- Bin 5: Moderate Territory (+0.83) ---
 	location:liling = { add_location_modifier = { modifier = mnt_loc_size_prox_bin_5 days = -1 } }
 	location:arkadak = { add_location_modifier = { modifier = mnt_loc_size_prox_bin_5 days = -1 } }
 	location:shilong = { add_location_modifier = { modifier = mnt_loc_size_prox_bin_5 days = -1 } }
@@ -10470,7 +10470,7 @@ mnt_apply_location_size_proximity_bins = {
 	location:ijebu_ode = { add_location_modifier = { modifier = mnt_loc_size_prox_bin_5 days = -1 } }
 	location:shravasti = { add_location_modifier = { modifier = mnt_loc_size_prox_bin_5 days = -1 } }
 	location:utajarvi = { add_location_modifier = { modifier = mnt_loc_size_prox_bin_5 days = -1 } }
-	# --- Bin 6: Broad Territory (-0.22) ---
+	# --- Bin 6: Broad Territory (+0.78) ---
 	location:buksunda = { add_location_modifier = { modifier = mnt_loc_size_prox_bin_6 days = -1 } }
 	location:nuvuqaq = { add_location_modifier = { modifier = mnt_loc_size_prox_bin_6 days = -1 } }
 	location:tit_ary = { add_location_modifier = { modifier = mnt_loc_size_prox_bin_6 days = -1 } }
@@ -12564,7 +12564,7 @@ mnt_apply_location_size_proximity_bins = {
 	location:karkevand = { add_location_modifier = { modifier = mnt_loc_size_prox_bin_6 days = -1 } }
 	location:delyankir = { add_location_modifier = { modifier = mnt_loc_size_prox_bin_6 days = -1 } }
 	location:poso = { add_location_modifier = { modifier = mnt_loc_size_prox_bin_6 days = -1 } }
-	# --- Bin 7: Large Territory (-0.27) ---
+	# --- Bin 7: Large Territory (+0.73) ---
 	location:belogorye = { add_location_modifier = { modifier = mnt_loc_size_prox_bin_7 days = -1 } }
 	location:gongshan = { add_location_modifier = { modifier = mnt_loc_size_prox_bin_7 days = -1 } }
 	location:sarlawuk = { add_location_modifier = { modifier = mnt_loc_size_prox_bin_7 days = -1 } }
@@ -14658,7 +14658,7 @@ mnt_apply_location_size_proximity_bins = {
 	location:tovisq_ol = { add_location_modifier = { modifier = mnt_loc_size_prox_bin_7 days = -1 } }
 	location:tinnaya = { add_location_modifier = { modifier = mnt_loc_size_prox_bin_7 days = -1 } }
 	location:uchee = { add_location_modifier = { modifier = mnt_loc_size_prox_bin_7 days = -1 } }
-	# --- Bin 8: Expansive Territory (-0.33) ---
+	# --- Bin 8: Expansive Territory (+0.67) ---
 	location:nyonoksa = { add_location_modifier = { modifier = mnt_loc_size_prox_bin_8 days = -1 } }
 	location:temiscouata = { add_location_modifier = { modifier = mnt_loc_size_prox_bin_8 days = -1 } }
 	location:talacogon = { add_location_modifier = { modifier = mnt_loc_size_prox_bin_8 days = -1 } }
@@ -16752,7 +16752,7 @@ mnt_apply_location_size_proximity_bins = {
 	location:bauzi = { add_location_modifier = { modifier = mnt_loc_size_prox_bin_8 days = -1 } }
 	location:tuubaa = { add_location_modifier = { modifier = mnt_loc_size_prox_bin_8 days = -1 } }
 	location:podor = { add_location_modifier = { modifier = mnt_loc_size_prox_bin_8 days = -1 } }
-	# --- Bin 9: Vast Territory (-0.39) ---
+	# --- Bin 9: Vast Territory (+0.65) ---
 	location:urumqi = { add_location_modifier = { modifier = mnt_loc_size_prox_bin_9 days = -1 } }
 	location:tittabawassee = { add_location_modifier = { modifier = mnt_loc_size_prox_bin_9 days = -1 } }
 	location:umida = { add_location_modifier = { modifier = mnt_loc_size_prox_bin_9 days = -1 } }
@@ -18846,7 +18846,7 @@ mnt_apply_location_size_proximity_bins = {
 	location:kushita = { add_location_modifier = { modifier = mnt_loc_size_prox_bin_9 days = -1 } }
 	location:bodonch = { add_location_modifier = { modifier = mnt_loc_size_prox_bin_9 days = -1 } }
 	location:abengourou = { add_location_modifier = { modifier = mnt_loc_size_prox_bin_9 days = -1 } }
-	# --- Bin 10: Immense Territory (-0.45) ---
+	# --- Bin 10: Immense Territory (+0.60) ---
 	location:sartlan = { add_location_modifier = { modifier = mnt_loc_size_prox_bin_10 days = -1 } }
 	location:tolombon = { add_location_modifier = { modifier = mnt_loc_size_prox_bin_10 days = -1 } }
 	location:shimbay = { add_location_modifier = { modifier = mnt_loc_size_prox_bin_10 days = -1 } }

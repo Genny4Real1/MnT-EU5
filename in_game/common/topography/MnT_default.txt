@@ -25,7 +25,7 @@ REPLACE:mountains = {
 	movement_cost = 2
 	defender = 2
 	proximity = {
-		default = -0.5
+		default = -0.35 #M&T from -0.5
 	}
 	vegetation_density = 0.2
 	blocked_in_winter = yes
@@ -58,7 +58,7 @@ REPLACE:hills = {
 	defender = 1
 	vegetation_density = 0.6
 	proximity = {
-		default = -0.25
+		default = -0.20 #M&T from -0.25
 	}
 	movement_cost = 1.5
 	weather_front_strength_change_percent = 0 #-0.4
@@ -122,7 +122,7 @@ REPLACE:wetlands = {
 	movement_cost = 1.5
 	defender = 1
 	proximity = {
-		default = -0.25
+		default = -0.20 #M&T from -0.25
 	}
 	vegetation_density=0.6
 	weather_front_strength_change_percent = 0 #-0.1
